@@ -1,0 +1,6 @@
+id=r1_agent0
+name=R1 Agent 0 system
+version=v0.3.0
+versionCode=4
+author=r1reborn
+description=Double tap on the dark screen wakes it (kernel module r1_dt2w). Side button (mtk-kpd scancode 116) becomes BUTTON_1 with WAKE for the Agent 0 app; keeps the app out of battery restrictions; stops LineageOS's delayed lock from turning the screen back on. Declares app widgets so the LineageOS launcher works, and turns off Rabbit's USB keyboard mode. The wheel and the PMIC long-press power-off are unchanged.

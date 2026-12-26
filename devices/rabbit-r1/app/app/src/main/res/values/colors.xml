@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- UI v2 palette (the 0.2.0 design). Flat colors only. -->
+    <color name="bg">#FFE5E5E5</color>
+    <color name="key">#FFF5F5F5</color>
+    <color name="line">#FFB2B2B2</color>
+    <color name="ink">#FF0F0E12</color>
+    <color name="ink2">#FF4D4D4D</color>
+    <color name="display_text">#FFF5F5F5</color>
+    <color name="display_text2">#FFB2B2B2</color>
+    <color name="accent">#FFF05A24</color>
+    <color name="accent_edge">#FFC4431A</color>
+    <!-- The ring around a lever's knob and around text fields (mockup). -->
+    <color name="knob_edge">#FF767676</color>
+</resources>

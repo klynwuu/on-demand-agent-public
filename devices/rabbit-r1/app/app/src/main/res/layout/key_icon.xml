@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A key with an icon on top and a label at the bottom (recording screen). -->
+<dev.r1reborn.agent0.ui.KeyBox xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/Key"
+    android:layout_width="0dp"
+    android:layout_height="match_parent"
+    android:gravity="start"
+    android:orientation="vertical"
+    android:paddingStart="8dp"
+    android:paddingTop="8dp"
+    android:paddingEnd="8dp"
+    android:paddingBottom="7dp">
+
+    <ImageView
+        android:id="@+id/icon"
+        android:layout_width="19dp"
+        android:layout_height="19dp"
+        android:importantForAccessibility="no" />
+
+    <Space
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <TextView
+        android:id="@+id/label"
+        style="@style/Text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:maxLines="2"
+        android:textColor="@color/key_text"
+        android:textSize="14sp" />
+</dev.r1reborn.agent0.ui.KeyBox>

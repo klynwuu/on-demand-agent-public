@@ -1,0 +1,52 @@
+on-demand-agent
+Copyright (c) 2026 Hong Wu. MIT License (see LICENSE), with the exceptions below.
+
+Unofficial. Not affiliated with rabbit inc., xAI, Cursor, Tailscale or any agent vendor. "Rabbit R1" names
+the reference device only.
+
+Licenses other than MIT
+-----------------------
+
+- devices/rabbit-r1/flash/dt2w/ (the r1_dt2w Linux kernel module, its build and test files) and the
+  prebuilt module devices/rabbit-r1/app/magisk/module/r1_dt2w.ko built from it: GNU General Public
+  License, version 2 only (SPDX: GPL-2.0-only), like the Linux kernel it is built against. Full text:
+  devices/rabbit-r1/flash/dt2w/LICENSE. The source of the prebuilt module is that folder.
+- The bridge's Docker image (bridge/Dockerfile) builds ffmpeg and ffprobe from the ffmpeg.org source with
+  x264, so the image (not this repository) carries GPL components. No ffmpeg code is in this repository.
+
+Third-party credits
+-------------------
+
+1. robotOS, https://github.com/windoze95/robotOS
+   MIT License, Copyright (c) 2026 Julian Dice.
+   Parts of devices/rabbit-r1/flash/*.sh are adapted from it, and the device app builds on its R1
+   side-button facts, its root evdev reader, its su helper and its Magisk keylayout overlay.
+   Full license text: devices/rabbit-r1/flash/NOTICE and devices/rabbit-r1/app/NOTICE.
+
+2. ClawPTT, https://github.com/mthelpme/clawptt
+   MIT License, Copyright (c) 2026 mthelpme.
+   Credited by robotOS for the side-button facts, the Root.kt approach and the evdev reader.
+   Full license text: devices/rabbit-r1/app/NOTICE.
+
+3. Muse R1, https://github.com/zZyan/muse-r1
+   Apache License 2.0. Used as a source of hardware facts only (the camera arm's sysfs node and its
+   positions), no code. Details: devices/rabbit-r1/app/NOTICE.
+
+4. AndroidX (androidx.activity, androidx.camera)
+   Apache License 2.0, Copyright The Android Open Source Project. Maven dependencies of the device app,
+   unmodified.
+
+5. Fonts in the device app: Hanken Grotesk (Copyright 2021 The Hanken Grotesk Project Authors) and
+   Bitcount Single (Copyright 1980 The Bitcount Project Authors), SIL Open Font License 1.1, from
+   https://github.com/google/fonts, subset. License texts:
+   devices/rabbit-r1/app/app/src/main/assets/fonts/OFL-HankenGrotesk.txt and OFL-BitcountSingle.txt.
+
+6. three.js (three.module.js and GLTFExporter.js in showcase/r1-model/vendor/)
+   MIT License, Copyright (c) 2010-2023 three.js authors.
+   Full license text: showcase/r1-model/vendor/LICENSE-three.txt.
+
+7. Pillow (installed into the bridge image from PyPI, pinned in bridge/requirements.txt)
+   MIT-CMU License. Not included in this repository.
+
+Firmware, Magisk, LineageOS GSI images and the Tailscale app are downloaded by the user from their
+publishers (docs/hardware/rabbit-r1.md) and are not part of this repository.

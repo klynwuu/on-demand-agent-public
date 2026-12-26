@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- KeyButton / KeyBox: light or orange key, plain, pill or round. -->
+    <declare-styleable name="Key">
+        <attr name="keyAccent" format="boolean" />
+        <attr name="keyShape" format="enum">
+            <enum name="rect" value="0" />
+            <enum name="pill" value="1" />
+            <enum name="circle" value="2" />
+        </attr>
+    </declare-styleable>
+
+    <!-- Lever: a two-way selector (dot always lit) or an on/off switch. -->
+    <declare-styleable name="Lever">
+        <attr name="leverTwoWay" format="boolean" />
+    </declare-styleable>
+
+    <!-- Lamp: a small round light. -->
+    <declare-styleable name="Lamp">
+        <attr name="lampOnDark" format="boolean" />
+    </declare-styleable>
+</resources>

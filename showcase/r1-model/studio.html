@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R1 studio</title>
+<!-- A desktop tool for making stills, clips and a .glb of the R1 model (r1-model.js). Open it through a local
+     server (see README.md); it uses ES modules and an import map, and three r149 from vendor/ (MIT). -->
+<style>
+  :root { --ink: #1E1A18; --mute: #7A706A; --line: #E2DAD3; --bg: #F4F0EC; --accent: #F05A24; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; }
+  #app { display: flex; height: 100%; }
+  main { position: relative; flex: 1; display: flex; align-items: center; justify-content: center; padding: 24px; min-width: 0; }
+  #frame { position: relative; box-shadow: 0 0 0 1px var(--line), 0 10px 40px rgba(60, 30, 10, 0.12); }
+  #frame.clear { background-color: #FFFFFF; background-image: linear-gradient(45deg, #E9E4DF 25%, transparent 25%, transparent 75%, #E9E4DF 75%), linear-gradient(45deg, #E9E4DF 25%, transparent 25%, transparent 75%, #E9E4DF 75%); background-size: 20px 20px; background-position: 0 0, 10px 10px; }
+  #c { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; }
+  #c:active { cursor: grabbing; }
+  #status { position: absolute; left: 24px; bottom: 10px; margin: 0; color: var(--mute); font-size: 12px; }
+  aside { width: 300px; flex: none; overflow-y: auto; border-left: 1px solid var(--line); background: #FBF9F7; padding: 14px 16px 24px; }
+  h1 { font-size: 15px; margin: 0 0 2px; }
+  .sub { color: var(--mute); font-size: 12px; margin: 0 0 12px; }
+  fieldset { border: 0; border-top: 1px solid var(--line); margin: 0; padding: 10px 0 12px; }
+  legend { padding: 0; font-weight: 600; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--mute); }
+  .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; }
+  .row label { display: flex; align-items: center; gap: 6px; }
+  button, select, input[type="number"] { font: inherit; color: inherit; }
+  button { border: 1px solid var(--line); background: #FFF; border-radius: 6px; padding: 5px 9px; cursor: pointer; }
+  button:hover { border-color: #CFC4BB; }
+  button.on { background: var(--ink); color: #FFF; border-color: var(--ink); }
+  button.go { background: var(--accent); color: #FFF; border-color: var(--accent); }
+  button:disabled { opacity: 0.5; cursor: default; }
+  select, input[type="number"] { border: 1px solid var(--line); border-radius: 6px; padding: 4px 6px; background: #FFF; }
+  input[type="number"] { width: 64px; }
+  input[type="range"] { width: 150px; }
+  .note { color: var(--mute); font-size: 12px; margin: 6px 0 0; }
+  /* the Agent 0 pages run in the v3 page, kept in view (for its drawing to run) but invisible */
+  #agent0 { position: fixed; left: 0; top: 0; width: 430px; height: 1000px; border: 0; opacity: 0; pointer-events: none; z-index: -1; }
+</style>
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.js" } }</script>
+</head>
+<body>
+<div id="app">
+  <main>
+    <div id="frame" class="clear"><canvas id="c"></canvas></div>
+    <p id="status">Loading…</p>
+  </main>
+  <aside>
+    <h1>R1 studio</h1>
+    <p class="sub">Unofficial fan model, drawn in code. Drag to turn it, scroll to zoom.</p>
+
+    <fieldset>
+      <legend>View</legend>
+      <div class="row" id="presets">
+        <button type="button" data-preset="front">Front</button>
+        <button type="button" data-preset="left">¾ left</button>
+        <button type="button" data-preset="right">¾ right</button>
+        <button type="button" data-preset="side">Side · button</button>
+        <button type="button" data-preset="back">Back</button>
+        <button type="button" data-preset="top">Top</button>
+      </div>
+      <div class="row">
+        <label>Frame <select id="aspect"><option>16:9</option><option>1:1</option><option>4:5</option><option>9:16</option></select></label>
+        <label>Zoom <input type="range" id="zoom" min="0.6" max="1.8" step="0.01" value="1"></label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Background</legend>
+      <div class="row">
+        <label><input type="radio" name="bg" value="clear" checked> Transparent</label>
+        <label><input type="radio" name="bg" value="solid"> Colour <input type="color" id="bgColor" value="#F2EEE9"></label>
+      </div>
+      <div class="row"><label><input type="checkbox" id="shadow" checked> Soft shadow under it</label></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Device</legend>
+      <div class="row">
+        <label>Body <input type="color" id="bodyColor" value="#FF4C04"></label>
+        <label>Finish <select id="finish"><option value="gloss">Gloss</option><option value="satin">Satin</option><option value="matte">Matte</option></select></label>
+      </div>
+      <div class="row">
+        <label>Lens <select id="lens"><option value="rest">Down (rest)</option><option value="self">Toward you</option><option value="out">To the back</option></select></label>
+        <label>Glow <input type="range" id="glow" min="0" max="1" step="0.01" value="0"></label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Screen</legend>
+      <div class="row">
+        <select id="screen">
+          <option value="agent0:home">Agent 0 · home</option>
+          <option value="agent0:chat">Agent 0 · chat</option>
+          <option value="agent0:listening">Agent 0 · listening</option>
+          <option value="agent0:record">Agent 0 · record</option>
+          <option value="agent0:camera">Agent 0 · camera</option>
+          <option value="agent0:boot">Agent 0 · boot</option>
+          <option value="off">Off (black)</option>
+          <option value="file">Image or video from disk…</option>
+        </select>
+      </div>
+      <div class="row"><input type="file" id="file" accept="image/*,video/*" hidden></div>
+      <p class="note">Images and videos are cropped to the screen's 3:4. Nothing leaves this computer.</p>
+    </fieldset>
+
+    <fieldset>
+      <legend>Animation</legend>
+      <div class="row">
+        <select id="anim">
+          <option value="none">None</option>
+          <option value="turntable">Turntable</option>
+          <option value="float">Gentle float</option>
+          <option value="flip">Camera flip</option>
+          <option value="wheel">Wheel roll</option>
+          <option value="press">Button press</option>
+          <option value="pulse">Listening pulse</option>
+        </select>
+        <label><input type="number" id="animSecs" min="1" max="60" step="0.5" value="6"> s loop</label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Export</legend>
+      <div class="row">
+        PNG <button type="button" data-png="1">1×</button><button type="button" data-png="2">2×</button><button type="button" data-png="4">4×</button>
+      </div>
+      <p class="note" id="pngNote"></p>
+      <div class="row">
+        WebM
+        <select id="fps"><option value="30">30 fps</option><option value="60">60 fps</option></select>
+        <select id="vscale"><option value="1">1×</option><option value="2">2×</option></select>
+        <label><input type="number" id="vsecs" min="1" max="120" step="1" value="6"> s</label>
+        <button type="button" class="go" id="rec">Record</button>
+      </div>
+      <p class="note">Records the animation from its start. For video, pick a solid background: most browsers drop transparency in WebM.</p>
+      <div class="row"><button type="button" id="glb">Download .glb</button></div>
+      <p class="note">The .glb is in metres (the model is built in millimetres), with its current screen, colour and pose of its parts.</p>
+    </fieldset>
+  </aside>
+</div>
+<iframe id="agent0" title="Agent 0 pages" tabindex="-1" aria-hidden="true"></iframe>
+<script type="module" src="./studio.js"></script>
+</body>
+</html>

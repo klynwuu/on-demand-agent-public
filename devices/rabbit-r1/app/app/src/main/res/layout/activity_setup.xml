@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- First run: what the app needs, one row each, with a key to fix what is missing. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <LinearLayout
+        style="@style/Header"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/header">
+
+        <TextView
+            android:id="@+id/backBtn"
+            style="@style/BackLink"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent" />
+
+        <TextView
+            style="@style/Text.Title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="4dp"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:gravity="end"
+            android:maxLines="1"
+            android:text="@string/setup_title" />
+    </LinearLayout>
+
+    <View style="@style/Hairline" />
+
+    <ScrollView
+        android:id="@+id/scroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:overScrollMode="never"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:id="@+id/rows"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp" />
+    </ScrollView>
+
+    <dev.r1reborn.agent0.ui.KeyButton
+        android:id="@+id/doneBtn"
+        style="@style/Key.Accent"
+        android:layout_width="match_parent"
+        android:layout_height="47.5dp"
+        android:layout_marginStart="@dimen/edge"
+        android:layout_marginTop="@dimen/gap"
+        android:layout_marginEnd="@dimen/edge"
+        android:layout_marginBottom="@dimen/edge"
+        android:text="@string/setup_done" />
+</LinearLayout>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Rabbit's vendor does not declare app widgets, so Android starts no AppWidgetService and
+     LineageOS's own launcher crashes on its first call to it. Seen on the R1. -->
+<permissions>
+    <feature name="android.software.app_widgets" />
+</permissions>

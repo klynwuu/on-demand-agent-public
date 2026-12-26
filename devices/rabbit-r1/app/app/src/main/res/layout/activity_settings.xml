@@ -1,0 +1,769 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings (mockup "settings"): language lever first, then the switches, days to keep, the Mac Mini,
+     storage; below the mockup's rows, everything the app had before (connection, lens test,
+     permissions, power menu, about). 0.4.0 adds Bluetooth, reading replies aloud and the clip
+     length. Over lint's 80 views: it is one scrolling page, laid out once, nothing on it moves. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:ignore="TooManyViews">
+
+    <LinearLayout
+        style="@style/Header"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/header">
+
+        <TextView
+            android:id="@+id/backBtn"
+            style="@style/BackLink"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent" />
+
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <TextView
+            style="@style/Text.Title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="4dp"
+            android:text="@string/settings" />
+    </LinearLayout>
+
+    <View style="@style/Hairline" />
+
+    <ScrollView
+        android:id="@+id/scroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:overScrollMode="never"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:paddingBottom="12dp">
+
+            <!-- Language -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/row_tall"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/langZh"
+                    style="@style/Text.Title"
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/touch"
+                    android:layout_weight="1"
+                    android:clickable="true"
+                    android:focusable="false"
+                    android:gravity="start|center_vertical"
+                    android:soundEffectsEnabled="false"
+                    android:text="@string/lang_zh" />
+
+                <FrameLayout
+                    android:id="@+id/langBtn"
+                    android:layout_width="68dp"
+                    android:layout_height="@dimen/touch"
+                    android:clickable="true"
+                    android:contentDescription="@string/lang_switch"
+                    android:focusable="false"
+                    android:soundEffectsEnabled="false">
+
+                    <dev.r1reborn.agent0.ui.Lever
+                        android:id="@+id/langLever"
+                        android:layout_width="68dp"
+                        android:layout_height="32dp"
+                        android:layout_gravity="center"
+                        android:importantForAccessibility="no"
+                        app:leverTwoWay="true" />
+                </FrameLayout>
+
+                <TextView
+                    android:id="@+id/langEn"
+                    style="@style/Text.Title"
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/touch"
+                    android:layout_weight="1"
+                    android:clickable="true"
+                    android:focusable="false"
+                    android:gravity="end|center_vertical"
+                    android:soundEffectsEnabled="false"
+                    android:text="@string/lang_en" />
+            </LinearLayout>
+
+            <View style="@style/Hairline" />
+
+            <!-- Network: opens Android's own list (the only other way there is the pull-down panel) -->
+            <LinearLayout
+                android:id="@+id/netRow"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="@dimen/row_tall"
+                android:clickable="true"
+                android:focusable="false"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:soundEffectsEnabled="false">
+
+                <TextView
+                    style="@style/Text.Row"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/wifi" />
+
+                <Space
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_weight="1" />
+
+                <dev.r1reborn.agent0.ui.Lamp
+                    android:id="@+id/netLamp"
+                    android:layout_width="6dp"
+                    android:layout_height="6dp"
+                    android:layout_marginEnd="6dp" />
+
+                <TextView
+                    android:id="@+id/netState"
+                    style="@style/Text.Row"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/ink2" />
+
+                <dev.r1reborn.agent0.ui.KeyButton
+                    android:id="@+id/netBtn"
+                    style="@style/Key"
+                    android:layout_width="72dp"
+                    android:layout_height="45.5dp"
+                    android:layout_marginStart="10dp"
+                    android:text="@string/wifi_choose" />
+            </LinearLayout>
+
+            <View style="@style/Hairline" />
+
+            <!-- Bluetooth: the audio device connected now; opens our own Bluetooth page (spec 0.4.0 section 5) -->
+            <LinearLayout
+                android:id="@+id/btRow"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="@dimen/row_tall"
+                android:clickable="true"
+                android:focusable="false"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:soundEffectsEnabled="false">
+
+                <TextView
+                    style="@style/Text.Row"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="8dp"
+                    android:maxLines="1"
+                    android:text="@string/bluetooth" />
+
+                <!-- The device name takes what is left and is shortened, never the row's name. -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="end|center_vertical"
+                    android:orientation="horizontal">
+
+                    <dev.r1reborn.agent0.ui.Lamp
+                        android:id="@+id/btLamp"
+                        android:layout_width="6dp"
+                        android:layout_height="6dp"
+                        android:layout_marginEnd="6dp" />
+
+                    <TextView
+                        android:id="@+id/btState"
+                        style="@style/Text.Row"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:textColor="@color/ink2" />
+                </LinearLayout>
+
+                <dev.r1reborn.agent0.ui.KeyButton
+                    android:id="@+id/btBtn"
+                    style="@style/Key"
+                    android:layout_width="72dp"
+                    android:layout_height="45.5dp"
+                    android:layout_marginStart="10dp"
+                    android:text="@string/bt_choose" />
+            </LinearLayout>
+
+            <!-- Only when the Mac offers speech (features.speech); goes with the Bluetooth row above. -->
+            <LinearLayout
+                android:id="@+id/speakRow"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="@dimen/row"
+                android:clickable="true"
+                android:focusable="false"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:soundEffectsEnabled="false">
+
+                <TextView
+                    style="@style/Text.Row"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/speak_replies" />
+
+                <dev.r1reborn.agent0.ui.Lever
+                    android:id="@+id/speakLever"
+                    android:layout_width="56dp"
+                    android:layout_height="28dp"
+                    android:layout_marginStart="8dp" />
+            </LinearLayout>
+
+            <!-- 0.5.1: the music stream's volume (spoken replies, the player, clips), always shown. Android keeps
+                 one level per output, so the row names it. The keys and the bar as on the player page; the bar
+                 sits on a small black screen like there. -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingBottom="6dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="30dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        style="@style/Text.Row"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:maxLines="1"
+                        android:text="@string/volume_row" />
+
+                    <TextView
+                        android:id="@+id/volumeOut"
+                        style="@style/Text.Row"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:layout_weight="1"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:textColor="@color/ink2" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="45.5dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <dev.r1reborn.agent0.ui.KeyButton
+                        android:id="@+id/volDownBtn"
+                        style="@style/Key.Round"
+                        android:layout_width="44dp"
+                        android:layout_height="45.5dp"
+                        android:contentDescription="@string/volume_down"
+                        android:text="@string/minus" />
+
+                    <FrameLayout
+                        style="@style/Display"
+                        android:layout_width="0dp"
+                        android:layout_height="34dp"
+                        android:layout_marginStart="@dimen/gap"
+                        android:layout_marginEnd="@dimen/gap"
+                        android:layout_weight="1">
+
+                        <dev.r1reborn.agent0.ui.VolumeBar
+                            android:id="@+id/volumeBar"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent" />
+                    </FrameLayout>
+
+                    <dev.r1reborn.agent0.ui.KeyButton
+                        android:id="@+id/volUpBtn"
+                        style="@style/Key.Round"
+                        android:layout_width="44dp"
+                        android:layout_height="45.5dp"
+                        android:contentDescription="@string/volume_up"
+                        android:text="@string/plus" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <View style="@style/Hairline" />
+
+            <!-- Switches -->
+            <!-- 0.5.0: only when the Mac can store a shot without sending it (features.store_only). -->
+            <LinearLayout
+                android:id="@+id/shotsBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:id="@+id/shotsRow"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="@dimen/row"
+                    android:clickable="true"
+                    android:focusable="false"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:soundEffectsEnabled="false">
+
+                    <TextView
+                        style="@style/Text.Row"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/send_shots_to_bot" />
+
+                    <dev.r1reborn.agent0.ui.Lever
+                        android:id="@+id/shotsLever"
+                        android:layout_width="56dp"
+                        android:layout_height="28dp"
+                        android:layout_marginStart="8dp" />
+                </LinearLayout>
+
+                <View style="@style/Hairline" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/wifiRow"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="@dimen/row"
+                android:clickable="true"
+                android:focusable="false"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:soundEffectsEnabled="false">
+
+                <TextView
+                    style="@style/Text.Row"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/video_wifi_only" />
+
+                <dev.r1reborn.agent0.ui.Lever
+                    android:id="@+id/wifiLever"
+                    android:layout_width="56dp"
+                    android:layout_height="28dp"
+                    android:layout_marginStart="8dp" />
+            </LinearLayout>
+
+            <View style="@style/Hairline" />
+
+            <LinearLayout
+                android:id="@+id/hdRow"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="@dimen/row"
+                android:clickable="true"
+                android:focusable="false"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:soundEffectsEnabled="false">
+
+                <TextView
+                    style="@style/Text.Row"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/video_720p" />
+
+                <dev.r1reborn.agent0.ui.Lever
+                    android:id="@+id/hdLever"
+                    android:layout_width="56dp"
+                    android:layout_height="28dp"
+                    android:layout_marginStart="8dp" />
+            </LinearLayout>
+
+            <View style="@style/Hairline" />
+
+            <!-- Clip length: one tap for the next choice (15 s, 30 s, 45 s, 1 min, 2 min) -->
+            <LinearLayout
+                android:id="@+id/clipRow"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="@dimen/row_tall"
+                android:clickable="true"
+                android:focusable="false"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingTop="4dp"
+                android:paddingBottom="4dp"
+                android:soundEffectsEnabled="false">
+
+                <!-- The name, and under it the Mac's limit when that is shorter (one text, two lines). -->
+                <TextView
+                    android:id="@+id/clipLabel"
+                    style="@style/Text.Row"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/clip_length" />
+
+                <dev.r1reborn.agent0.ui.KeyButton
+                    android:id="@+id/clipBtn"
+                    style="@style/Key"
+                    android:layout_width="72dp"
+                    android:layout_height="45.5dp"
+                    android:layout_marginStart="10dp" />
+            </LinearLayout>
+
+            <View style="@style/Hairline" />
+
+            <!-- Days to keep -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="@dimen/row_tall"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingTop="4dp"
+                android:paddingBottom="4dp">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/Text.Row"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/retention" />
+
+                    <TextView
+                        style="@style/Text.Sub"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/retention_note" />
+                </LinearLayout>
+
+                <dev.r1reborn.agent0.ui.KeyButton
+                    android:id="@+id/lessBtn"
+                    style="@style/Key.Round"
+                    android:layout_width="44dp"
+                    android:layout_height="45.5dp"
+                    android:layout_marginStart="6dp"
+                    android:contentDescription="@string/less_days"
+                    android:text="@string/minus" />
+
+                <TextView
+                    android:id="@+id/retention"
+                    style="@style/Text"
+                    android:layout_width="31dp"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:maxLines="1"
+                    android:textSize="17sp" />
+
+                <dev.r1reborn.agent0.ui.KeyButton
+                    android:id="@+id/moreBtn"
+                    style="@style/Key.Round"
+                    android:layout_width="44dp"
+                    android:layout_height="45.5dp"
+                    android:contentDescription="@string/more_days"
+                    android:text="@string/plus" />
+            </LinearLayout>
+
+            <View style="@style/Hairline" />
+
+            <!-- Mac Mini -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="@dimen/row"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    style="@style/Text.Row"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/mac_mini" />
+
+                <Space
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_weight="1" />
+
+                <dev.r1reborn.agent0.ui.Lamp
+                    android:id="@+id/macLamp"
+                    android:layout_width="6dp"
+                    android:layout_height="6dp"
+                    android:layout_marginEnd="6dp" />
+
+                <TextView
+                    android:id="@+id/macState"
+                    style="@style/Text.Row"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="end"
+                    android:maxWidth="150dp"
+                    android:textColor="@color/ink2" />
+            </LinearLayout>
+
+            <View style="@style/Hairline" />
+
+            <!-- Storage -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="@dimen/row"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    style="@style/Text.Row"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/storage_title" />
+
+                <Space
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_weight="1" />
+
+                <TextView
+                    android:id="@+id/storageState"
+                    style="@style/Text.Row"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/ink2" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/storage"
+                style="@style/Text.Sub"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="45.5dp"
+                android:layout_marginTop="@dimen/gap"
+                android:layout_marginBottom="@dimen/gap"
+                android:orientation="horizontal">
+
+                <dev.r1reborn.agent0.ui.KeyButton
+                    android:id="@+id/cleanBtn"
+                    style="@style/Key"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:text="@string/clean_now" />
+
+                <dev.r1reborn.agent0.ui.KeyButton
+                    android:id="@+id/retryBtn"
+                    style="@style/Key"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="@dimen/gap"
+                    android:layout_weight="1"
+                    android:text="@string/retry_failed" />
+            </LinearLayout>
+
+            <View style="@style/Hairline" />
+
+            <!-- Connection -->
+            <TextView
+                style="@style/Text.Row"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="@string/bridge_url" />
+
+            <EditText
+                android:id="@+id/urlField"
+                style="@style/Text"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/touch"
+                android:layout_marginTop="4dp"
+                android:autofillHints=""
+                android:background="@drawable/bg_field"
+                android:hint="@string/bridge_url_hint"
+                android:inputType="textUri"
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp" />
+
+            <TextView
+                android:id="@+id/tokenState"
+                style="@style/Text.Sub"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp" />
+
+            <EditText
+                android:id="@+id/tokenField"
+                style="@style/Text"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/touch"
+                android:layout_marginTop="4dp"
+                android:autofillHints=""
+                android:background="@drawable/bg_field"
+                android:hint="@string/token_hint"
+                android:inputType="textPassword"
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="45.5dp"
+                android:layout_marginTop="@dimen/gap"
+                android:orientation="horizontal">
+
+                <dev.r1reborn.agent0.ui.KeyButton
+                    android:id="@+id/saveBtn"
+                    style="@style/Key"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:text="@string/save" />
+
+                <dev.r1reborn.agent0.ui.KeyButton
+                    android:id="@+id/testBtn"
+                    style="@style/Key"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="@dimen/gap"
+                    android:layout_weight="1"
+                    android:text="@string/test_connection" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/testResult"
+                style="@style/Text.Sub"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:layout_marginBottom="@dimen/gap"
+                android:accessibilityLiveRegion="polite" />
+
+            <View style="@style/Hairline" />
+
+            <!-- Lens test -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="@dimen/row"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    style="@style/Text.Row"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/lens_test" />
+
+                <TextView
+                    android:id="@+id/lensState"
+                    style="@style/Text.Sub"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:accessibilityLiveRegion="polite"
+                    android:gravity="end" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="45.5dp"
+                android:layout_marginBottom="@dimen/gap"
+                android:orientation="horizontal">
+
+                <dev.r1reborn.agent0.ui.KeyButton
+                    android:id="@+id/lensOutBtn"
+                    style="@style/Key"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:paddingStart="2dp"
+                    android:paddingEnd="2dp"
+                    android:text="@string/lens_out"
+                    android:textSize="13sp" />
+
+                <dev.r1reborn.agent0.ui.KeyButton
+                    android:id="@+id/lensSelfBtn"
+                    style="@style/Key"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="@dimen/gap"
+                    android:layout_weight="1"
+                    android:paddingStart="2dp"
+                    android:paddingEnd="2dp"
+                    android:text="@string/lens_self"
+                    android:textSize="13sp" />
+
+                <dev.r1reborn.agent0.ui.KeyButton
+                    android:id="@+id/lensParkBtn"
+                    style="@style/Key"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="@dimen/gap"
+                    android:layout_weight="1"
+                    android:paddingStart="2dp"
+                    android:paddingEnd="2dp"
+                    android:text="@string/lens_park"
+                    android:textSize="13sp" />
+
+                <dev.r1reborn.agent0.ui.KeyButton
+                    android:id="@+id/lensSyncBtn"
+                    style="@style/Key"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="@dimen/gap"
+                    android:layout_weight="1"
+                    android:paddingStart="2dp"
+                    android:paddingEnd="2dp"
+                    android:text="@string/lens_resync"
+                    android:textSize="13sp" />
+            </LinearLayout>
+
+            <View style="@style/Hairline" />
+
+            <dev.r1reborn.agent0.ui.KeyButton
+                android:id="@+id/setupBtn"
+                style="@style/Key"
+                android:layout_width="match_parent"
+                android:layout_height="45.5dp"
+                android:layout_marginTop="10dp"
+                android:text="@string/permissions" />
+
+            <dev.r1reborn.agent0.ui.KeyButton
+                android:id="@+id/powerBtn"
+                style="@style/Key"
+                android:layout_width="match_parent"
+                android:layout_height="45.5dp"
+                android:layout_marginTop="@dimen/gap"
+                android:text="@string/power_menu" />
+
+            <TextView
+                android:id="@+id/about"
+                style="@style/Text.Sub"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

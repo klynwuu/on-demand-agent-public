@@ -1,0 +1,5 @@
+# R1 Agent 0: the R1's side button is the power key (device mtk-kpd, scancode 116).
+# BUTTON_1 stops a press from putting the screen to sleep, WAKE keeps it waking the screen.
+# The Agent 0 app turns presses into tap / hold-to-talk; a very long press opens the power menu.
+# The PMIC's hardware long-press power-off is not affected. (Approach from robotOS, see NOTICE.)
+key 116   BUTTON_1   WAKE

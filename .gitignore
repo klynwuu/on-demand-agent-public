@@ -1,0 +1,46 @@
+# Secrets and personal data: never commit them, never attach them to an issue.
+.env
+.env.*
+!.env.example
+bridge/bots.json
+bridge/data/
+bridge/data.bak-*/
+bridge/library/
+devices/rabbit-r1/app/provision.json
+devices/rabbit-r1/app/tools/provision.emulator.json
+*.keystore
+*.jks
+*.pem
+*.p12
+*.key
+
+# Flashing artefacts (devices/rabbit-r1/flash). They hold device identifiers: the serial number, the IMEI and the
+# radio calibration. firmware/ is the default place for all of them (R1_FIRMWARE_DIR moves it).
+devices/rabbit-r1/firmware/
+/firmware/
+getvar-before.txt
+*.img
+*.img.gz
+*.zip
+
+# Build output
+.gradle/
+build/
+local.properties
+*.apk
+*.aab
+devices/rabbit-r1/app/magisk/out/
+# dt2w kernel build (the prebuilt module in app/magisk/module/r1_dt2w.ko is kept on purpose)
+devices/rabbit-r1/flash/dt2w/*.ko
+devices/rabbit-r1/flash/dt2w/*.o
+devices/rabbit-r1/flash/dt2w/*.mod
+devices/rabbit-r1/flash/dt2w/*.mod.c
+devices/rabbit-r1/flash/dt2w/.*.cmd
+devices/rabbit-r1/flash/dt2w/modules.order
+__pycache__/
+*.pyc
+
+# OS and editors
+.DS_Store
+.idea/
+.vscode/

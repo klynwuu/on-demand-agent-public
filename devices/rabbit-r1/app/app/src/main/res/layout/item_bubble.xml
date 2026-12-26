@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One chat message. When the Mac offers speech (0.4.0), a bot reply has a play key beside it, or
+     above it for a voice reply. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/row"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingTop="3.5dp"
+    android:paddingBottom="3.5dp">
+
+    <!-- A voice reply (style "voice", section 5.0): its play key comes first, the text stays below. -->
+    <LinearLayout
+        android:id="@+id/voiceBar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="3dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:visibility="gone">
+
+        <dev.r1reborn.agent0.ui.KeyButton
+            android:id="@+id/voicePlay"
+            style="@style/Key"
+            android:layout_width="@dimen/touch"
+            android:layout_height="@dimen/touch"
+            android:contentDescription="@string/speech_play"
+            android:focusable="false"
+            android:paddingStart="0dp"
+            android:paddingEnd="0dp"
+            android:text="@string/play_glyph"
+            android:textSize="13sp" />
+
+        <TextView
+            android:id="@+id/voiceLabel"
+            style="@style/Text.Sub"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="7dp"
+            android:text="@string/voice_reply" />
+    </LinearLayout>
+
+    <!-- 0.5.0: the owner's attached photos and clips, above the words (if any). -->
+    <LinearLayout
+        android:id="@+id/attachRow"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="3dp"
+        android:orientation="horizontal"
+        android:visibility="gone" />
+
+    <!-- The key sits at the top: the chat opens at the start of the last reply, however long it is. -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:baselineAligned="false"
+        android:gravity="top"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/bubble"
+            style="@style/Text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:lineSpacingMultiplier="1.12"
+            android:maxWidth="194dp"
+            android:paddingStart="9dp"
+            android:paddingTop="7dp"
+            android:paddingEnd="9dp"
+            android:paddingBottom="7dp"
+            android:textSize="13.5sp" />
+
+        <dev.r1reborn.agent0.ui.KeyButton
+            android:id="@+id/playBtn"
+            style="@style/Key"
+            android:layout_width="@dimen/touch"
+            android:layout_height="@dimen/touch"
+            android:layout_marginStart="4dp"
+            android:contentDescription="@string/speech_play"
+            android:focusable="false"
+            android:paddingStart="0dp"
+            android:paddingEnd="0dp"
+            android:text="@string/play_glyph"
+            android:textSize="13sp"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/meta"
+        style="@style/Text.Sub"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:visibility="gone" />
+</LinearLayout>

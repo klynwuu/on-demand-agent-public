@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bluetooth (spec 0.4.0 section 5): pair and connect headphones or a speaker on our own page.
+     The hint and the search line stay put; the devices scroll under them, Android's own settings
+     page last as a fallback. When the page cannot search (permission, Bluetooth off), one line and
+     a key take the place of the hint and the search line. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <LinearLayout
+        style="@style/Header"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/header">
+
+        <TextView
+            android:id="@+id/backBtn"
+            style="@style/BackLink"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent" />
+
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <TextView
+            style="@style/Text.Title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="4dp"
+            android:text="@string/bluetooth" />
+    </LinearLayout>
+
+    <View style="@style/Hairline" />
+
+    <!-- Permission refused, Bluetooth off, no Bluetooth: one line, and a key when there is something to do. -->
+    <LinearLayout
+        android:id="@+id/blockRow"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:minHeight="@dimen/row_tall"
+        android:orientation="horizontal"
+        android:paddingStart="12dp"
+        android:paddingTop="4dp"
+        android:paddingEnd="12dp"
+        android:paddingBottom="4dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/blockText"
+            style="@style/Text.Row"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:accessibilityLiveRegion="polite" />
+
+        <dev.r1reborn.agent0.ui.KeyButton
+            android:id="@+id/blockBtn"
+            style="@style/Key"
+            android:layout_width="wrap_content"
+            android:layout_height="45.5dp"
+            android:layout_marginStart="10dp"
+            android:minWidth="72dp" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/hint"
+        style="@style/Text.Sub"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_marginTop="6dp"
+        android:layout_marginEnd="12dp"
+        android:text="@string/bt_hint" />
+
+    <LinearLayout
+        android:id="@+id/statusRow"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:minHeight="@dimen/row"
+        android:orientation="horizontal"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp">
+
+        <TextView
+            android:id="@+id/status"
+            style="@style/Text.Row"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:accessibilityLiveRegion="polite"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="@color/ink2" />
+
+        <dev.r1reborn.agent0.ui.KeyButton
+            android:id="@+id/againBtn"
+            style="@style/Key"
+            android:layout_width="wrap_content"
+            android:layout_height="45.5dp"
+            android:layout_marginStart="10dp"
+            android:minWidth="72dp"
+            android:text="@string/bt_search_again" />
+    </LinearLayout>
+
+    <View
+        android:id="@+id/listLine"
+        style="@style/Hairline" />
+
+    <ScrollView
+        android:id="@+id/scroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:overScrollMode="never"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/edge"
+            android:paddingEnd="@dimen/edge"
+            android:paddingBottom="@dimen/edge">
+
+            <!-- One key per device (item_bt), paired ones first. -->
+            <LinearLayout
+                android:id="@+id/rows"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+
+            <TextView
+                android:id="@+id/empty"
+                style="@style/Text.Sub"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:layout_marginTop="10dp"
+                android:text="@string/bt_nothing_found"
+                android:visibility="gone" />
+
+            <dev.r1reborn.agent0.ui.KeyButton
+                android:id="@+id/systemBtn"
+                style="@style/Key"
+                android:layout_width="match_parent"
+                android:layout_height="45.5dp"
+                android:layout_marginTop="14dp"
+                android:text="@string/bt_system"
+                android:textColor="@color/ink2"
+                android:textSize="12sp" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

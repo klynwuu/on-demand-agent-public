@@ -1,0 +1,11 @@
+{
+  "bots": [
+    {
+      "id": "agent",
+      "name": "Agent",
+      "default": true,
+      "webhook_url_env": "R1_BOT_AGENT_WEBHOOK_URL",
+      "webhook_key_env": "R1_BOT_AGENT_WEBHOOK_KEY"
+    }
+  ]
+}

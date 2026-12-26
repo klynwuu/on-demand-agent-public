@@ -1,0 +1,71 @@
+# r1-bridge: the computer side of on-demand-agent. Needs a filled-in .env and a bots.json next to this file
+# (cp .env.example .env; cp bots.example.json bots.json).
+# 127.0.0.1:4310 = device API (/v1), reached by the device through `tailscale serve` (HTTPS, tailnet only).
+# 127.0.0.1:4311 = MCP for your agent (only POST /mcp), published alone through `tailscale funnel`.
+# 4311 is not opened at all while R1_MCP_TOKEN is empty. With R1_MCP_PUBLIC_URL set it also serves photo links,
+# GET /mcp/photo/<link>.jpg (no token, no address check; docs/protocol.md 6.3).
+# Two folders on this computer, both set in .env (paths may contain spaces and apostrophes; put them in double quotes):
+#   R1_STATE_DIR   -> /data     the bridge's own working files (SQLite, uploads, working copies). A normal local
+#                               folder, never a synced one. It must exist: the bridge does not start without it.
+#   R1_LIBRARY_DIR -> /library  the owner's collection (originals with readable names + one record per day).
+#                               May be a synced folder. If it is missing it is created empty; the bridge keeps
+#                               working without it and copies everything once it is writable.
+services:
+  r1-bridge:
+    build:
+      context: .
+    image: r1-bridge:local
+    container_name: r1-bridge
+    restart: unless-stopped
+    user: "${BRIDGE_UID:-1000}:${BRIDGE_GID:-1000}"
+    read_only: true
+    tmpfs:
+      - /tmp:mode=1777,size=64m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 512m
+    pids_limit: 256
+    env_file:
+      - .env
+    environment:
+      DATA_DIR: /data
+      LIBRARY_DIR: /library
+      BOTS_FILE: /config/bots.json
+      HOME: /tmp
+      PYTHONUNBUFFERED: "1"
+    ports:
+      - "127.0.0.1:${R1_HOST_PORT:-4310}:4310"
+      - "127.0.0.1:${R1_MCP_HOST_PORT:-4311}:4311"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"   # the local ASR (port 4001) and speech server on this computer
+    volumes:
+      - type: bind
+        source: ${R1_STATE_DIR:-./data}
+        target: /data
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${R1_LIBRARY_DIR:-./library}
+        target: /library
+        bind:
+          create_host_path: true
+      - ./bots.json:/config/bots.json:ro
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import sys,urllib.request; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:4310/healthz', timeout=4).status == 200 else 1)",
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s

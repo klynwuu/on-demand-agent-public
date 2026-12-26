@@ -1,0 +1,369 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Album (0.3.0): the grid, and the viewer over it. Neither paints a background:
+     the window does (page color for the grid, ink while the viewer is open). -->
+<merge xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <LinearLayout
+        android:id="@+id/gridPage"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <LinearLayout
+            style="@style/Header"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/header">
+
+            <TextView
+                android:id="@+id/backBtn"
+                style="@style/BackLink"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent" />
+
+            <Space
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+
+            <TextView
+                style="@style/Text.Title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="4dp"
+                android:text="@string/album" />
+        </LinearLayout>
+
+        <View style="@style/Hairline" />
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <!-- Three across; the wheel's frame is drawn by the squares, so no list selector. -->
+            <GridView
+                android:id="@+id/grid"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:focusable="false"
+                android:horizontalSpacing="@dimen/album_gap"
+                android:listSelector="@android:color/transparent"
+                android:numColumns="3"
+                android:overScrollMode="never"
+                android:paddingStart="@dimen/album_gap"
+                android:paddingTop="@dimen/album_gap"
+                android:paddingEnd="@dimen/album_gap"
+                android:paddingBottom="@dimen/album_gap"
+                android:scrollbars="none"
+                android:soundEffectsEnabled="false"
+                android:stretchMode="columnWidth"
+                android:verticalSpacing="@dimen/album_gap" />
+
+            <TextView
+                android:id="@+id/empty"
+                style="@style/Text.Row"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:text="@string/album_empty"
+                android:textColor="@color/ink2"
+                android:visibility="gone" />
+        </FrameLayout>
+    </LinearLayout>
+
+    <FrameLayout
+        android:id="@+id/viewer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone">
+
+        <!-- Under the picture: the first frame stays on top until the clip has drawn its own. -->
+        <SurfaceView
+            android:id="@+id/surface"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_gravity="center"
+            android:visibility="gone" />
+
+        <ImageView
+            android:id="@+id/picture"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:importantForAccessibility="no"
+            android:scaleType="fitCenter" />
+
+        <TextView
+            android:id="@+id/viewerMsg"
+            style="@style/Text.OnDisplay.Dim"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text="@string/album_broken"
+            android:textSize="13sp"
+            android:visibility="gone" />
+
+        <dev.r1reborn.agent0.ui.PlayMark
+            android:id="@+id/playMark"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:layout_gravity="center"
+            android:visibility="gone" />
+
+        <dev.r1reborn.agent0.ui.SwipePad
+            android:id="@+id/pad"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@string/album_picture" />
+
+        <!-- The crop (0.4.0): black outside the frame when viewing, dimmed and movable when editing.
+             Over the pad: while editing it takes the touches, otherwise it lets them through. -->
+        <dev.r1reborn.agent0.ui.CropFrame
+            android:id="@+id/cropFrame"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@string/crop_frame" />
+
+        <!-- Crop editor: the four choices on top, cancel and save below; the picture between them. -->
+        <LinearLayout
+            android:id="@+id/cropTop"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/touch"
+            android:layout_marginStart="@dimen/gap"
+            android:layout_marginTop="@dimen/gap"
+            android:layout_marginEnd="@dimen/gap"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <dev.r1reborn.agent0.ui.KeyButton
+                android:id="@+id/cropOriginal"
+                style="@style/Key"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:paddingStart="2dp"
+                android:paddingEnd="2dp"
+                android:text="@string/crop_original"
+                android:textSize="13sp" />
+
+            <dev.r1reborn.agent0.ui.KeyButton
+                android:id="@+id/cropSquare"
+                style="@style/Key"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="4dp"
+                android:layout_weight="1"
+                android:text="@string/ratio_square"
+                android:textSize="13sp" />
+
+            <dev.r1reborn.agent0.ui.KeyButton
+                android:id="@+id/cropPortrait"
+                style="@style/Key"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="4dp"
+                android:layout_weight="1"
+                android:text="@string/ratio_portrait"
+                android:textSize="13sp" />
+
+            <dev.r1reborn.agent0.ui.KeyButton
+                android:id="@+id/cropLandscape"
+                style="@style/Key"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="4dp"
+                android:layout_weight="1"
+                android:text="@string/ratio_landscape"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/cropBottom"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/touch"
+            android:layout_gravity="bottom"
+            android:layout_marginStart="@dimen/gap"
+            android:layout_marginEnd="@dimen/gap"
+            android:layout_marginBottom="@dimen/gap"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <dev.r1reborn.agent0.ui.KeyButton
+                android:id="@+id/cropCancel"
+                style="@style/Key"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:text="@string/crop_cancel" />
+
+            <dev.r1reborn.agent0.ui.KeyButton
+                android:id="@+id/cropSave"
+                style="@style/Key.Accent"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="@dimen/gap"
+                android:layout_weight="1"
+                android:text="@string/crop_save" />
+        </LinearLayout>
+
+        <!-- The small black screen: back, when and which, crop, send (0.5.1) and delete. Five things on 228 dp:
+             back is the arrow alone (its words are its description), the keys are 40 dp at least, and the date
+             gets smaller rather than cut when the rest needs the room. While "confirm delete" shows, crop and
+             send step aside for it. -->
+        <LinearLayout
+            android:id="@+id/bar"
+            style="@style/Display"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/touch"
+            android:layout_marginStart="@dimen/gap"
+            android:layout_marginTop="@dimen/gap"
+            android:layout_marginEnd="@dimen/gap"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/viewerBack"
+                style="@style/BackLink"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:contentDescription="@string/back"
+                android:gravity="center"
+                android:minWidth="40dp"
+                android:paddingStart="6dp"
+                android:paddingEnd="2dp"
+                android:text="@string/back_glyph"
+                android:textColor="@color/display_text"
+                android:textSize="15sp" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center_horizontal"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/whenText"
+                    style="@style/Text.OnDisplay"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:autoSizeMaxTextSize="13sp"
+                    android:autoSizeMinTextSize="10sp"
+                    android:autoSizeStepGranularity="0.5sp"
+                    android:autoSizeTextType="uniform"
+                    android:gravity="center_horizontal"
+                    android:maxLines="1"
+                    android:textSize="13sp" />
+
+                <TextView
+                    android:id="@+id/indexText"
+                    style="@style/Text.OnDisplay.Dim"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:maxLines="1"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/cropBtn"
+                style="@style/Text.OnDisplay"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:clickable="true"
+                android:focusable="false"
+                android:gravity="center"
+                android:maxLines="1"
+                android:minWidth="40dp"
+                android:paddingStart="4dp"
+                android:paddingEnd="4dp"
+                android:soundEffectsEnabled="false"
+                android:text="@string/crop"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/sendBtn"
+                style="@style/Text.OnDisplay"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:clickable="true"
+                android:focusable="false"
+                android:gravity="center"
+                android:maxLines="1"
+                android:minWidth="40dp"
+                android:paddingStart="4dp"
+                android:paddingEnd="4dp"
+                android:soundEffectsEnabled="false"
+                android:text="@string/album_send"
+                android:textSize="13sp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/deleteBtn"
+                style="@style/Text.OnDisplay"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:layout_marginEnd="2dp"
+                android:clickable="true"
+                android:focusable="false"
+                android:gravity="center"
+                android:maxLines="1"
+                android:minWidth="40dp"
+                android:paddingStart="4dp"
+                android:paddingEnd="4dp"
+                android:soundEffectsEnabled="false"
+                android:text="@string/album_delete"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <!-- Clips only: the volume, on a small black screen like the bar above (the R1 has no
+             volume keys). Clickable, so a touch between its keys never reaches the picture. -->
+        <LinearLayout
+            android:id="@+id/volume"
+            style="@style/Display"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/touch"
+            android:layout_gravity="bottom"
+            android:layout_marginStart="@dimen/gap"
+            android:layout_marginEnd="@dimen/gap"
+            android:layout_marginBottom="@dimen/gap"
+            android:clickable="true"
+            android:focusable="false"
+            android:gravity="center_vertical"
+            android:importantForAccessibility="no"
+            android:orientation="horizontal"
+            android:soundEffectsEnabled="false"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/volumeDown"
+                style="@style/Text.OnDisplay"
+                android:layout_width="@dimen/touch"
+                android:layout_height="match_parent"
+                android:clickable="true"
+                android:contentDescription="@string/volume_down"
+                android:focusable="false"
+                android:gravity="center"
+                android:soundEffectsEnabled="false"
+                android:text="@string/minus"
+                android:textSize="20sp" />
+
+            <dev.r1reborn.agent0.ui.VolumeBar
+                android:id="@+id/volumeBar"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1" />
+
+            <TextView
+                android:id="@+id/volumeUp"
+                style="@style/Text.OnDisplay"
+                android:layout_width="@dimen/touch"
+                android:layout_height="match_parent"
+                android:clickable="true"
+                android:contentDescription="@string/volume_up"
+                android:focusable="false"
+                android:gravity="center"
+                android:soundEffectsEnabled="false"
+                android:text="@string/plus"
+                android:textSize="20sp" />
+        </LinearLayout>
+    </FrameLayout>
+</merge>

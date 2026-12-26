@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One bot in the picker: a key with the lamp lit for the current one. -->
+<dev.r1reborn.agent0.ui.KeyBox xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/Key"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/row"
+    android:layout_marginTop="@dimen/gap"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="11dp"
+    android:paddingEnd="11dp">
+
+    <TextView
+        android:id="@+id/name"
+        style="@style/Text.Row"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:ellipsize="end"
+        android:maxLines="1" />
+
+    <TextView
+        android:id="@+id/note"
+        style="@style/Text.Sub"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="6dp"
+        android:layout_marginEnd="8dp"
+        android:maxLines="1"
+        android:text="@string/bot_not_ready" />
+
+    <dev.r1reborn.agent0.ui.Lamp
+        android:id="@+id/lamp"
+        android:layout_width="@dimen/led"
+        android:layout_height="@dimen/led" />
+</dev.r1reborn.agent0.ui.KeyBox>

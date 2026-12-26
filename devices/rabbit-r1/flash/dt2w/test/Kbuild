@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: GPL-2.0
+# QEMU test build: the stand-in touch driver, a broken copy of it, and r1_dt2w in test mode.
+obj-m := fake_hyn.o fake_hyn_bad.o r1_dt2w.o
+fake_hyn-y := fake_hyn_main.o fake_hyn_asm.o
+fake_hyn_bad-y := fake_hyn_bad_main.o fake_hyn_bad_asm.o
+CFLAGS_r1_dt2w.o := -DDT2W_TEST

@@ -1,0 +1,433 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Chat (mockup "chat"): back and the bot on top (tap it to choose another), the bubbles, and at
+     the bottom one of: + / talk / keyboard, the listening display, or the typing row. 0.5.0: the
+     photos and clips chosen with + sit in a strip above that row; + opens the picker, which takes
+     the whole page until it is closed. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:id="@+id/header"
+        style="@style/Header"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/header">
+
+        <TextView
+            android:id="@+id/backBtn"
+            style="@style/BackLink"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent" />
+
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <LinearLayout
+            android:id="@+id/botBtn"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:clickable="true"
+            android:focusable="false"
+            android:gravity="center_vertical"
+            android:minWidth="@dimen/touch"
+            android:orientation="horizontal"
+            android:paddingStart="8dp"
+            android:paddingEnd="4dp"
+            android:soundEffectsEnabled="false">
+
+            <dev.r1reborn.agent0.ui.Lamp
+                android:id="@+id/botLamp"
+                android:layout_width="6dp"
+                android:layout_height="6dp"
+                android:layout_marginEnd="6dp" />
+
+            <TextView
+                android:id="@+id/botName"
+                style="@style/Text.Title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxWidth="140dp"
+                android:maxLines="1" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <View
+        android:id="@+id/headerLine"
+        style="@style/Hairline" />
+
+    <FrameLayout
+        android:id="@+id/content"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <!-- The ListView shows itself again on every data change, so the picker hides this box. -->
+        <FrameLayout
+            android:id="@+id/listBox"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+        <ListView
+            android:id="@+id/list"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:divider="@null"
+            android:dividerHeight="0dp"
+            android:focusable="false"
+            android:listSelector="@android:color/transparent"
+            android:overScrollMode="never"
+            android:paddingStart="@dimen/edge"
+            android:paddingTop="6dp"
+            android:paddingEnd="@dimen/edge"
+            android:paddingBottom="2dp"
+            android:scrollbars="none"
+            android:stackFromBottom="true"
+            android:transcriptMode="normal" />
+
+        <TextView
+            android:id="@+id/empty"
+            style="@style/Text.Label"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:padding="16dp"
+            android:text="@string/chat_empty" />
+        </FrameLayout>
+
+        <LinearLayout
+            android:id="@+id/picker"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/edge"
+            android:paddingTop="6dp"
+            android:paddingEnd="@dimen/edge"
+            android:visibility="gone">
+
+            <TextView
+                style="@style/Text.Label"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/choose_bot" />
+
+            <ScrollView
+                android:id="@+id/pickerScroll"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:overScrollMode="never"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:id="@+id/botList"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingBottom="@dimen/gap" />
+            </ScrollView>
+        </LinearLayout>
+    </FrameLayout>
+
+    <!-- 0.5.0: what goes with the next message; a tap on a picture takes it out. Narrower edges
+         than the rows below, so four pictures and the send key all keep a whole key's width. -->
+    <LinearLayout
+        android:id="@+id/attachStrip"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="4dp"
+        android:paddingTop="@dimen/gap"
+        android:paddingEnd="4dp"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:id="@+id/attachThumbs"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/touch"
+            android:layout_weight="1"
+            android:orientation="horizontal" />
+
+        <dev.r1reborn.agent0.ui.KeyButton
+            android:id="@+id/attachSend"
+            style="@style/Key.Accent"
+            android:layout_width="46dp"
+            android:layout_height="@dimen/touch"
+            android:paddingStart="2dp"
+            android:paddingEnd="2dp"
+            android:text="@string/attach_send"
+            android:textSize="13sp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/talkRow"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/edge"
+        android:paddingTop="@dimen/gap"
+        android:paddingEnd="@dimen/edge"
+        android:paddingBottom="9dp">
+
+        <!-- 0.5.0: photos and clips for the next message; only with a bridge that takes them. -->
+        <dev.r1reborn.agent0.ui.KeyButton
+            android:id="@+id/attachBtn"
+            style="@style/Key"
+            android:layout_width="48dp"
+            android:layout_height="49.5dp"
+            android:layout_marginEnd="@dimen/gap"
+            android:contentDescription="@string/attach_desc"
+            android:paddingStart="0dp"
+            android:paddingEnd="0dp"
+            android:text="@string/attach_glyph"
+            android:textSize="20sp"
+            android:visibility="gone" />
+
+        <dev.r1reborn.agent0.ui.KeyBox
+            android:id="@+id/talkBtn"
+            style="@style/Key.Accent"
+            android:layout_width="0dp"
+            android:layout_height="49.5dp"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <View
+                android:id="@+id/talkDot"
+                android:layout_width="11dp"
+                android:layout_height="11dp"
+                android:background="@drawable/talk_dot" />
+
+            <TextView
+                android:id="@+id/talkLabel"
+                style="@style/Text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="@string/chat_talk"
+                android:textColor="@color/key_text"
+                android:textFontWeight="500"
+                android:textSize="14sp" />
+        </dev.r1reborn.agent0.ui.KeyBox>
+
+        <dev.r1reborn.agent0.ui.KeyBox
+            android:id="@+id/kbBtn"
+            style="@style/Key"
+            android:layout_width="52dp"
+            android:layout_height="49.5dp"
+            android:layout_marginStart="@dimen/gap"
+            android:contentDescription="@string/chat_keyboard"
+            android:gravity="center">
+
+            <ImageView
+                android:layout_width="23dp"
+                android:layout_height="17dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_keyboard" />
+        </dev.r1reborn.agent0.ui.KeyBox>
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/talkingRow"
+        style="@style/Display"
+        android:layout_width="match_parent"
+        android:layout_height="66dp"
+        android:layout_marginStart="@dimen/edge"
+        android:layout_marginTop="@dimen/gap"
+        android:layout_marginEnd="@dimen/edge"
+        android:layout_marginBottom="9dp"
+        android:clickable="true"
+        android:contentDescription="@string/chat_listening"
+        android:focusable="false"
+        android:orientation="vertical"
+        android:paddingStart="11dp"
+        android:paddingTop="8dp"
+        android:paddingEnd="11dp"
+        android:paddingBottom="8dp"
+        android:soundEffectsEnabled="false"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <dev.r1reborn.agent0.ui.Lamp
+                android:id="@+id/talkLamp"
+                android:layout_width="8dp"
+                android:layout_height="8dp" />
+
+            <TextView
+                style="@style/Text.OnDisplay"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="@string/chat_listening" />
+
+            <TextView
+                android:id="@+id/talkTime"
+                style="@style/Digits"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="19sp" />
+        </LinearLayout>
+
+        <Space
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <dev.r1reborn.agent0.ui.LevelBars
+            android:id="@+id/talkLevel"
+            android:layout_width="match_parent"
+            android:layout_height="19dp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/typeRow"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/edge"
+        android:paddingTop="@dimen/gap"
+        android:paddingEnd="@dimen/edge"
+        android:paddingBottom="9dp"
+        android:visibility="gone">
+
+        <!-- The hint ("write to <bot>") is set in code. -->
+        <EditText
+            android:id="@+id/input"
+            style="@style/Text"
+            tools:ignore="LabelFor"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:autofillHints=""
+            android:background="@drawable/bg_field"
+            android:imeOptions="actionSend"
+            android:inputType="text"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
+            android:textColorHint="@color/ink2"
+            android:textSize="13sp" />
+
+        <dev.r1reborn.agent0.ui.KeyButton
+            android:id="@+id/sendBtn"
+            style="@style/Key.Accent"
+            android:layout_width="52dp"
+            android:layout_height="49.5dp"
+            android:layout_marginStart="@dimen/gap"
+            android:text="@string/chat_send" />
+
+        <dev.r1reborn.agent0.ui.KeyButton
+            android:id="@+id/closeKbBtn"
+            style="@style/Key"
+            android:layout_width="@dimen/touch"
+            android:layout_height="49.5dp"
+            android:layout_marginStart="@dimen/gap"
+            android:contentDescription="@string/chat_close_desc"
+            android:text="@string/chat_close" />
+    </LinearLayout>
+
+    <!-- 0.5.0: the picker. Photos and clips still on the R1 (no recordings), as in the album; the
+         wheel moves the frame, a tap chooses or takes out; at most four. -->
+    <LinearLayout
+        android:id="@+id/attachPage"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <LinearLayout
+            style="@style/Header"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/header"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp">
+
+            <TextView
+                style="@style/Text.Title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="@string/attach_title" />
+        </LinearLayout>
+
+        <View style="@style/Hairline" />
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <GridView
+                android:id="@+id/attachGrid"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:focusable="false"
+                android:horizontalSpacing="@dimen/album_gap"
+                android:listSelector="@android:color/transparent"
+                android:numColumns="3"
+                android:overScrollMode="never"
+                android:paddingStart="@dimen/album_gap"
+                android:paddingTop="@dimen/album_gap"
+                android:paddingEnd="@dimen/album_gap"
+                android:paddingBottom="@dimen/album_gap"
+                android:scrollbars="none"
+                android:soundEffectsEnabled="false"
+                android:stretchMode="columnWidth"
+                android:verticalSpacing="@dimen/album_gap" />
+
+            <TextView
+                android:id="@+id/attachEmpty"
+                style="@style/Text.Label"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:padding="16dp"
+                android:text="@string/attach_empty"
+                android:visibility="gone" />
+        </FrameLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:paddingStart="@dimen/edge"
+            android:paddingTop="@dimen/gap"
+            android:paddingEnd="@dimen/edge"
+            android:paddingBottom="9dp">
+
+            <dev.r1reborn.agent0.ui.KeyButton
+                android:id="@+id/attachCancel"
+                style="@style/Key"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/touch"
+                android:layout_weight="1"
+                android:text="@string/attach_cancel" />
+
+            <dev.r1reborn.agent0.ui.KeyButton
+                android:id="@+id/attachConfirm"
+                style="@style/Key.Accent"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/touch"
+                android:layout_marginStart="@dimen/gap"
+                android:layout_weight="1.4"
+                android:ellipsize="end"
+                android:maxLines="1" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

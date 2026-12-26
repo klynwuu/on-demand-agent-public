@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+data/
+data.bak-*/
+library/
+tests/
+tools/
+__pycache__/
+*.pyc
+README.md
+routines/
+docker-compose.yml
+bots.json

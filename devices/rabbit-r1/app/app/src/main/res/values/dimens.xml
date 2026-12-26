@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Mockup px / 2 (480x640 px at 320 dpi = 240x320 dp). -->
+    <dimen name="edge">8dp</dimen>
+    <dimen name="touch">44dp</dimen>
+    <dimen name="gap">6dp</dimen>
+    <dimen name="header">44dp</dimen>
+    <dimen name="row">46dp</dimen>
+    <dimen name="row_tall">54dp</dimen>
+    <dimen name="led">7dp</dimen>
+    <dimen name="hairline">0.5dp</dimen>
+    <!-- The thickness of a key: one solid lower edge. -->
+    <dimen name="key_radius">5dp</dimen>
+    <dimen name="display_radius">6dp</dimen>
+    <!-- Album grid: edge and gap between squares; three squares of about 148 px across 480 px. -->
+    <dimen name="album_gap">4dp</dimen>
+</resources>

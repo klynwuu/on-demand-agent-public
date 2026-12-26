@@ -1,0 +1,7 @@
+{
+  "bridge_url": "http://10.0.2.2:4311",
+  "device_token": "change-me-fake-bridge-test-token",
+  "bot_id": "agent",
+  "retention_days": 7,
+  "video_wifi_only": false
+}

@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The window background is the page color; layouts do not paint it again (spec 3). -->
+    <style name="Theme.Agent0" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/bg</item>
+        <item name="android:colorBackground">@color/bg</item>
+        <item name="android:colorPrimary">@color/bg</item>
+        <item name="android:colorAccent">@color/accent</item>
+        <item name="android:colorControlActivated">@color/accent</item>
+        <item name="android:textColor">@color/ink</item>
+        <item name="android:textColorPrimary">@color/ink</item>
+        <item name="android:textColorSecondary">@color/ink2</item>
+        <item name="android:textColorHint">@color/ink2</item>
+        <item name="android:textColorHighlight">@color/line</item>
+        <item name="android:fontFamily">@font/hanken</item>
+        <item name="android:statusBarColor">@color/bg</item>
+        <item name="android:navigationBarColor">@color/bg</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <!-- No window transitions, no ripples, no focus overlay (spec 3). -->
+        <item name="android:windowAnimationStyle">@null</item>
+        <item name="android:colorControlHighlight">@android:color/transparent</item>
+        <item name="android:defaultFocusHighlightEnabled">false</item>
+    </style>
+
+    <!-- Text -->
+    <style name="Text">
+        <item name="android:fontFamily">@font/hanken</item>
+        <item name="android:textColor">@color/ink</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+
+    <style name="Text.Sub">
+        <item name="android:textSize">11sp</item>
+        <item name="android:textColor">@color/ink2</item>
+    </style>
+
+    <style name="Text.Label">
+        <item name="android:textColor">@color/ink2</item>
+    </style>
+
+    <style name="Text.Row">
+        <item name="android:textSize">13.5sp</item>
+    </style>
+
+    <style name="Text.Title">
+        <item name="android:textSize">16sp</item>
+        <item name="android:textFontWeight">300</item>
+    </style>
+
+    <style name="Text.Big">
+        <item name="android:textSize">21sp</item>
+        <item name="android:textFontWeight">300</item>
+    </style>
+
+    <style name="Text.OnDisplay">
+        <item name="android:textColor">@color/display_text</item>
+    </style>
+
+    <style name="Text.OnDisplay.Dim">
+        <item name="android:textColor">@color/display_text2</item>
+    </style>
+
+    <!-- The digits of the small black screen: Bitcount Single, all the same width. -->
+    <style name="Digits">
+        <item name="android:fontFamily">@font/bitcount_single_regular</item>
+        <item name="android:textColor">@color/display_text</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:importantForAutofill">no</item>
+    </style>
+
+    <!-- The small black screen. -->
+    <style name="Display">
+        <item name="android:background">@drawable/bg_display</item>
+    </style>
+
+    <!-- Keys (KeyButton / KeyBox). Touch and wheel only: never focusable. -->
+    <style name="Key">
+        <item name="android:fontFamily">@font/hanken</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/key_text</item>
+        <item name="android:gravity">center</item>
+        <item name="android:minHeight">@dimen/touch</item>
+        <item name="android:minWidth">@dimen/touch</item>
+        <item name="android:paddingStart">8dp</item>
+        <item name="android:paddingEnd">8dp</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">false</item>
+        <item name="android:soundEffectsEnabled">false</item>
+    </style>
+
+    <style name="Key.Accent">
+        <item name="keyAccent">true</item>
+        <item name="android:textFontWeight">500</item>
+    </style>
+
+    <style name="Key.Pill">
+        <item name="keyShape">pill</item>
+        <item name="android:paddingStart">9dp</item>
+        <item name="android:paddingEnd">9dp</item>
+        <item name="android:textSize">13sp</item>
+    </style>
+
+    <style name="Key.Round">
+        <item name="keyShape">circle</item>
+        <item name="android:paddingStart">0dp</item>
+        <item name="android:paddingEnd">0dp</item>
+        <item name="android:textSize">20sp</item>
+        <item name="android:textFontWeight">300</item>
+    </style>
+
+    <!-- "← back" at the top left of a page. -->
+    <style name="BackLink" parent="Text">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">@dimen/header</item>
+        <item name="android:minWidth">50dp</item>
+        <item name="android:paddingStart">4dp</item>
+        <item name="android:paddingEnd">8dp</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:text">@string/back_arrow</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">false</item>
+        <item name="android:soundEffectsEnabled">false</item>
+    </style>
+
+    <!-- A page header: 44 dp, hairline below. -->
+    <style name="Header">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">@dimen/header</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:paddingStart">4dp</item>
+        <item name="android:paddingEnd">12dp</item>
+    </style>
+
+    <style name="Hairline">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">@dimen/hairline</item>
+        <item name="android:background">@color/line</item>
+    </style>
+</resources>

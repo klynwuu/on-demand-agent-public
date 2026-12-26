@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The sentence being played in the recording player's transcript: a light row with an orange
+     mark on its left. Flat, no animation. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/key" />
+        </shape>
+    </item>
+    <item android:gravity="start|fill_vertical" android:width="3dp">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/accent" />
+        </shape>
+    </item>
+</layer-list>

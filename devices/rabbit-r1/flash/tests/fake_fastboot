@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Stand-in for fastboot: logs every call and keeps a tiny state in $FAKE.
+echo "$*" >> "$FAKE/log"
+g() { cat "$FAKE/$1" 2>/dev/null || echo "$2"; }
+case "$1" in
+  devices) for i in $(seq 1 "$(g count 1)"); do echo "SER$i fastboot"; done ;;
+  getvar) case "$2" in
+      is-userspace) echo "is-userspace: $(g userspace no)" >&2 ;;
+      product) echo "product: $(g product k65v1_64_bsp)" >&2 ;;
+      unlocked) echo "unlocked: $(g unlocked no)" >&2 ;;
+      current-slot) s=$(g slot b); [ "$(g userspace no)" = yes ] && s=$(g slot_fbd "$s"); echo "current-slot: $s" >&2 ;;
+      version-bootloader) echo "version-bootloader: $(g lk k65v1_64_bsp-426327e50-20240820220524-20250319221140)" >&2 ;;
+      is-logical:*) [ "$(g logical yes)" = yes ] && echo "$2: yes" >&2 || { echo "getvar:$2 FAILED (remote: 'Partition not found')" >&2; exit 1; } ;;
+      *) echo "getvar:$2 FAILED (remote: 'unknown variable')" >&2; exit 1 ;;
+    esac; echo "Finished. Total time: 0.001s" >&2 ;;
+  flashing) case "$2" in
+      get_unlock_ability) echo "(bootloader) unlock_ability = $(g ability 16777216)" >&2 ;;
+      unlock) echo yes > "$FAKE/unlocked" ;;
+    esac ;;
+  reboot) if [ "${2:-}" = fastboot ] && [ "$(g fastbootd ok)" = ok ]; then echo yes > "$FAKE/userspace"; else echo no > "$FAKE/userspace"; fi ;;
+esac

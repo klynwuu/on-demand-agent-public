@@ -1,0 +1,4 @@
+# Rabbit's vendor can make the R1 show up as a USB keyboard, mouse and WebUSB device (its "computer
+# use" feature). On LineageOS that fights with Android over the USB mode and can leave USB dead or
+# make the system restart, so it is switched off. (Finding and fix from robotOS, MIT; see NOTICE.)
+ro.vendor.cua.enable=0

@@ -1,0 +1,370 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- English, the default. values-zh-rCN/strings.xml has the same keys in Chinese. Labels are lower
+     case; longer error texts are short normal sentences. Strings marked translatable="false" are the
+     same in both languages and live only here. -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
+    <string name="app_name" translatable="false">Agent 0</string>
+    <string name="a11y_label">Agent 0 side key</string>
+    <string name="a11y_description">Lets the R1 side key record and talk from any screen. It only receives key presses and never reads the screen.</string>
+
+    <!-- general -->
+    <string name="back">back</string>
+    <string name="back_arrow">← back</string>
+    <!-- The album viewer's bar (0.5.1): the arrow alone, its words are its description. -->
+    <string name="back_glyph" translatable="false">←</string>
+    <string name="go_home">home</string>
+    <string name="settings">settings</string>
+    <string name="lang_zh" translatable="false">中文</string>
+    <string name="lang_en" translatable="false">english</string>
+    <string name="lang_switch">switch language</string>
+    <string name="minus" translatable="false">−</string>
+    <string name="plus" translatable="false">+</string>
+
+    <!-- home -->
+    <string name="home_record">record</string>
+    <string name="home_record_sub">or side key</string>
+    <string name="home_record_sub_active">key: sleep</string>
+    <string name="home_record_desc">start recording</string>
+    <string name="home_record_desc_active">back to the recording</string>
+    <string name="home_photo">photo</string>
+    <string name="home_photo_sub">or selfie</string>
+    <string name="home_photo_sub_rec">joins rec</string>
+    <string name="home_clip">clip</string>
+    <string name="home_clip_sub" tools:ignore="PluralsCandidate">%1$d sec</string>
+    <string name="home_clip_sub_busy">after rec</string>
+    <string name="home_chat">chat</string>
+    <string name="home_chat_sub">hold key</string>
+    <string name="home_chat_unread" tools:ignore="PluralsCandidate">%1$d new</string>
+    <string name="net_unset">not set up</string>
+    <string name="net_offline">offline</string>
+    <string name="net_auth">bad token</string>
+    <string name="net_incompatible">wrong version</string>
+    <string name="net_ok">online</string>
+    <string name="net_unreachable">mac away</string>
+    <string name="net_pending">%1$d to send</string>
+    <string name="net_uploading">sending %1$d</string>
+    <string name="video_busy_recording">Clips can wait until the recording ends. Photos work now.</string>
+    <string name="provision_imported">settings imported</string>
+    <string name="provision_rejected">The settings file was wrong (%1$s) and has been deleted.</string>
+
+    <!-- recording -->
+    <string name="recording_title">recording</string>
+    <string name="recording_screen_off_ok" tools:ignore="Typos">screen-off ok</string>
+    <string name="recording_side_key">side key: screen off/on</string>
+    <string name="recording_part">continued, part %1$d</string>
+    <string name="marks_title">photo marks</string>
+    <string name="take_photo">photo</string>
+    <string name="photo_taking">taking…</string>
+    <string name="stop">stop</string>
+    <string name="level_desc">input level</string>
+    <string name="mic_silenced">The mic is in use elsewhere. This may be silence.</string>
+    <string name="mic_unavailable">The mic is not available. Nothing was recorded.</string>
+    <string name="recording_continued">The mic dropped out. Recording goes on in part %1$d.</string>
+    <string name="recording_reopening">The mic dropped out. Reopening…</string>
+    <string name="space_low_record">Not enough space to record: %1$s left, %2$s needed.</string>
+    <string name="space_low_video">Not enough space for a clip: %1$s left, %2$s needed.</string>
+    <string name="space_low_short">Not enough space: %1$s left, %2$s needed.</string>
+    <string name="alert_title">recording stopped</string>
+    <string name="alert_interrupted">The recording broke off at %1$s. What came before is saved.</string>
+    <string name="alert_space">Storage is almost full. The recording stopped at %1$s and is saved.</string>
+    <string name="alert_limit">The recording reached %1$s and stopped at %2$s. It is saved.</string>
+    <string name="hours">%1$d h</string>
+    <string name="minutes">%1$d min</string>
+    <string name="lens_failed_shoot">The lens did not turn, so no photo was taken. Check root.</string>
+    <string name="mic_permission_needed">microphone permission needed</string>
+    <string name="camera_permission_needed">camera permission needed</string>
+    <string name="photo_failed">Photo failed: %1$s</string>
+    <string name="camera_not_open">the camera did not open</string>
+
+    <!-- album -->
+    <string name="album">album</string>
+    <string name="album_empty">no photos yet</string>
+    <string name="album_latest">see the last one</string>
+    <string name="album_picture">picture: tap to play, pause or show the info; swipe for the next one</string>
+    <string name="album_delete">delete</string>
+    <string name="album_delete_confirm">confirm</string>
+    <string name="album_not_uploaded">Not on the Mac yet, so it cannot be deleted.</string>
+    <string name="album_no_play_recording">Recording now, so the clip will not play.</string>
+    <string name="album_broken">can\'t open this one</string>
+    <string name="volume_down">quieter</string>
+    <string name="volume_up">louder</string>
+    <string name="volume_level">volume %1$d%%</string>
+
+    <!-- photo and clip -->
+    <string name="cam_photo">photo</string>
+    <string name="cam_clip">clip</string>
+    <string name="cam_photo_sub">press dial</string>
+    <string name="cam_clip_part">%1$s · part %2$d</string>
+    <string name="lens_out_label">facing out</string>
+    <string name="lens_self_label">facing you</string>
+    <string name="lens_turning">turning…</string>
+    <string name="flip_desc">turn the lens</string>
+    <string name="shoot_photo">take photo</string>
+    <string name="start_clip">start clip</string>
+    <string name="stop_clip">stop clip</string>
+    <string name="clip_max">%1$s max</string>
+    <string name="video_failed">The clip was not saved: %1$s</string>
+    <string name="cam_unavailable">camera unavailable</string>
+    <string name="cam_not_found">no camera found</string>
+    <string name="cam_open_retry">camera did not open, retrying</string>
+    <string name="cam_lost">camera lost, reconnecting</string>
+    <string name="cam_reconnecting">camera reconnecting</string>
+    <string name="cam_give_up">The camera will not open. Leave and try again.</string>
+    <string name="cam_not_ready">camera not ready</string>
+    <string name="cam_record_failed">recording failed (%1$d)</string>
+    <string name="cam_low_res">low-res</string>
+    <string name="cam_none">no camera</string>
+
+    <!-- progress -->
+    <string name="status_photo">photo</string>
+    <string name="status_selfie">selfie</string>
+    <string name="status_clip">clip</string>
+    <string name="status_clip_parts" tools:ignore="PluralsCandidate">clip, %1$d parts</string>
+    <string name="status_voice">voice</string>
+    <string name="status_recording">recording</string>
+    <string name="status_part">%1$s · part %2$d</string>
+    <string name="status_gone">this item is no longer on the r1</string>
+    <string name="step_local">saved on r1</string>
+    <string name="step_stored">mac mini has it</string>
+    <string name="step_wait_net">waits for the hotspot</string>
+    <string name="step_uploading">uploading %1$d%%</string>
+    <string name="step_waiting_wifi">clip waits for wi-fi</string>
+    <string name="step_transcribed">transcribed</string>
+    <string name="step_forwarded">%1$s has it</string>
+    <string name="step_replied">%1$s replied</string>
+    <string name="step_failed">upload failed: %1$s</string>
+    <string name="status_working">working on it. you can put it down.</string>
+    <string name="status_failed_hint">You can retry it in settings.</string>
+    <string name="status_quote">“%1$s”</string>
+    <string name="see_reply">see reply</string>
+
+    <!-- chat -->
+    <string name="chat_talk">tap to talk</string>
+    <string name="chat_listening">listening, tap to send</string>
+    <string name="chat_talk_busy">not while recording</string>
+    <string name="chat_keyboard">keyboard</string>
+    <string name="chat_send">send</string>
+    <string name="chat_hint">write to %1$s</string>
+    <string name="chat_close" translatable="false">✕</string>
+    <string name="chat_close_desc">close keyboard</string>
+    <string name="chat_voice">(voice %1$s)</string>
+    <string name="chat_sending">sending</string>
+    <string name="chat_failed">not sent</string>
+    <string name="chat_empty">no messages yet. hold the side key to talk, or tap below.</string>
+    <string name="choose_bot">choose bot</string>
+    <string name="bot_not_ready">not ready</string>
+    <string name="bot_desc">bot %1$s, tap to change</string>
+    <string name="bot_line">bot: %1$s</string>
+    <string name="talk_too_short">Too short, not sent.</string>
+    <string name="talk_mic_failed">The mic dropped out and nothing was recorded. Please say it again.</string>
+    <string name="talk_mic_failed_partial">The mic dropped out. Only the first %1$s was sent.</string>
+
+    <!-- settings -->
+    <string name="wifi">wi-fi</string>
+    <string name="wifi_choose">choose</string>
+    <string name="wifi_on">online</string>
+    <string name="wifi_off">off</string>
+    <string name="video_wifi_only">video on wi-fi only</string>
+    <string name="video_720p">video in 720p</string>
+    <string name="retention">days to keep</string>
+    <string name="retention_note">once the mac has them, recordings and clips stay this long; photos stay</string>
+    <string name="less_days">fewer days</string>
+    <string name="more_days">more days</string>
+    <string name="mac_mini">mac mini</string>
+    <string name="storage_title">storage</string>
+    <string name="storage_ok">plenty left</string>
+    <string name="storage_low">running low</string>
+    <string name="storage_detail">%1$s used, files: %2$d, to send: %3$d</string>
+    <string name="storage_failed" tools:ignore="PluralsCandidate">%1$d failed to upload</string>
+    <string name="storage_free">%1$s free</string>
+    <string name="storage_free_low">%1$s free, too little to record or film</string>
+    <string name="clean_now">clean up</string>
+    <string name="cleaned">cleaned up: %1$d</string>
+    <string name="retry_failed">retry failed</string>
+    <string name="retried" tools:ignore="PluralsCandidate">%1$d retried</string>
+    <string name="bridge_url">bridge address</string>
+    <string name="bridge_url_hint" translatable="false">https://mac-mini.xxx.ts.net</string>
+    <string name="bridge_url_bad">The address must start with https://</string>
+    <string name="token_line">device token: %1$s</string>
+    <string name="token_line_fallback">device token: %1$s\nThe keystore is unavailable, so the token is kept in app storage.</string>
+    <string name="token_saved">saved %1$s</string>
+    <string name="token_none">not set</string>
+    <string name="token_hint">leave empty to keep</string>
+    <string name="save">save</string>
+    <string name="saved">saved</string>
+    <string name="test_connection">test</string>
+    <string name="testing">testing…</string>
+    <string name="test_ok">connected. bots: %1$d, using %2$s</string>
+    <string name="test_auth_fail">The mac mini answers, but the token is wrong.</string>
+    <string name="test_fail">no connection: %1$s</string>
+    <string name="lens_test">lens test</string>
+    <string name="lens_out">out</string>
+    <string name="lens_self">you</string>
+    <string name="lens_park">park</string>
+    <string name="lens_resync">reset</string>
+    <string name="lens_moving">lens turning…</string>
+    <string name="lens_result">lens: %1$s</string>
+    <string name="lens_fake">lens: simulated (not an r1, no motor)</string>
+    <string name="lens_failed">The lens did not turn. Check root.</string>
+    <string name="permissions">permissions and side key</string>
+    <string name="power_menu">power menu</string>
+    <string name="about_text">agent 0 %1$s · protocol v%2$d\nside key: tap to record, hold to talk; hold 8 s on this page for the power menu.\nbuilt on facts from robotOS (MIT) and muse-r1 (Apache-2.0); fonts Hanken Grotesk and Bitcount (OFL). see NOTICE.</string>
+
+    <!-- setup -->
+    <string name="setup_title">setup</string>
+    <string name="setup_mic">microphone</string>
+    <string name="setup_camera">camera</string>
+    <string name="setup_notify">notifications</string>
+    <string name="setup_a11y">side key service</string>
+    <string name="setup_battery">no battery limits</string>
+    <string name="setup_root">root (lens motor, side key when off)</string>
+    <string name="setup_root_hint">In Magisk, open Superuser, tap + and pick Agent 0.</string>
+    <string name="setup_root_none">Magisk was not found.</string>
+    <string name="setup_keylayout">side key module (Magisk)</string>
+    <string name="setup_reader">side key with screen off</string>
+    <string name="setup_home">default home app</string>
+    <string name="setup_bridge">connect the mac mini</string>
+    <string name="setup_ok">done</string>
+    <string name="setup_missing">to do</string>
+    <string name="setup_na">not on this device</string>
+    <string name="setup_grant">allow</string>
+    <string name="setup_open">open</string>
+    <string name="setup_test">test</string>
+    <string name="setup_done">done</string>
+
+    <!-- notifications -->
+    <string name="channel_recording">recording</string>
+    <string name="channel_replies">replies</string>
+    <string name="channel_alerts">recording alerts</string>
+    <string name="channel_alerts_description">When a recording stops on its own (mic lost, storage full, time limit).</string>
+    <string name="new_replies_title">%1$s replied</string>
+    <string name="new_replies_text">new replies: %1$d</string>
+
+    <!-- item titles (sent to the mac mini) -->
+    <string name="title_rec">recording %1$s</string>
+    <string name="title_rec_part">recording (part %1$d) %2$s</string>
+    <string name="title_rec_recovered">recording (recovered) %1$s</string>
+    <string name="title_rec_part_recovered">recording (part %1$d, recovered) %2$s</string>
+    <string name="item_photo">photo</string>
+    <string name="item_photo_n">photo %1$d</string>
+    <string name="item_selfie">selfie</string>
+    <string name="item_clip">clip</string>
+    <string name="item_voice">voice</string>
+    <string name="item_keyframe">key frame %1$d</string>
+
+    <!-- 0.4.0: pause, discard, grace -->
+    <string name="pause">pause</string>
+    <string name="resume">continue</string>
+    <string name="paused_title">paused</string>
+    <string name="paused_note">paused · %1$s recorded</string>
+    <string name="paused_hint">saved after 30 min paused</string>
+    <string name="alert_pause_timeout">Paused for over %1$s, so the recording stopped and is saved.</string>
+    <string name="discard">discard</string>
+    <string name="discard_confirm">tap again</string>
+    <string name="discarded">Discarded. Nothing was sent.</string>
+    <string name="send_now">send now</string>
+    <string name="step_grace">sending in %1$d s</string>
+
+    <!-- 0.4.0: double press for a selfie -->
+    <string name="selfie_hint">2× selfie</string>
+    <string name="turning_to_selfie">turning…</string>
+    <string name="turning_back">turning back…</string>
+    <string name="lens_failed_selfie">The lens did not turn, so no selfie was taken. The recording goes on.</string>
+    <string name="item_selfie_n">selfie %1$d</string>
+
+    <!-- 0.4.0: clip length -->
+    <string name="clip_length">clip length</string>
+    <string name="clip_length_capped">the mac allows %1$s, so that is used</string>
+    <string name="length_s">%1$d s</string>
+    <string name="length_min">%1$d min</string>
+
+    <!-- 0.4.0: crop in the album -->
+    <string name="crop">crop</string>
+    <string name="crop_original">original</string>
+    <string name="ratio_square" translatable="false">1:1</string>
+    <string name="ratio_portrait" translatable="false">9:16</string>
+    <string name="ratio_landscape" translatable="false">16:9</string>
+    <string name="crop_save">save</string>
+    <string name="crop_cancel">back</string>
+    <string name="crop_saved">Crop noted. The Mac makes a cropped copy.</string>
+    <string name="crop_frame">crop frame: drag or turn the wheel to move it</string>
+
+    <!-- 0.4.0: replies read aloud -->
+    <string name="bluetooth">bluetooth</string>
+    <string name="bt_none">none</string>
+    <string name="bt_choose">choose</string>
+    <string name="speak_replies">read replies on headphones</string>
+    <string name="speech_play">read this reply aloud</string>
+    <string name="speech_stop">stop reading</string>
+    <string name="play_glyph" translatable="false">▶</string>
+    <string name="stop_glyph" translatable="false">■</string>
+    <string name="prep_glyph" translatable="false">…</string>
+    <string name="speech_preparing">preparing audio…</string>
+    <string name="speech_playing">reading aloud</string>
+    <string name="voice_reply">voice reply</string>
+    <string name="speech_busy">Recording or filming, so nothing is read now.</string>
+    <string name="speech_nothing">This reply has nothing to read aloud.</string>
+    <string name="speech_unavailable">Speech is not set up on the Mac, so replies cannot be read now.</string>
+    <string name="speech_failed">The audio did not come. Try again later.</string>
+
+    <!-- 0.4.0: the Bluetooth page (pair and connect headphones or a speaker) -->
+    <string name="bt_hint">Put headphones or a speaker in pairing mode. AirPods: lid open, hold the back button until the light flashes white.</string>
+    <string name="bt_searching">searching…</string>
+    <string name="bt_search_done">search finished</string>
+    <string name="bt_search_failed">could not search</string>
+    <string name="bt_search_again">search again</string>
+    <string name="bt_nothing_found">Nothing found.</string>
+    <string name="bt_connected">connected</string>
+    <string name="bt_connecting">connecting…</string>
+    <string name="bt_paired">paired</string>
+    <string name="bt_pairing">pairing…</string>
+    <string name="bt_pair_failed">Pairing failed. Put the headphones in pairing mode again and retry.</string>
+    <string name="bt_not_connected">Not connected? Put the earbuds in the case, then take them out.</string>
+    <string name="bt_perm_refused">No permission to find nearby devices.</string>
+    <string name="bt_allow">allow</string>
+    <string name="bt_off">Bluetooth is off.</string>
+    <string name="bt_turn_on">turn on</string>
+    <string name="bt_turning_on">turning Bluetooth on…</string>
+    <string name="bt_absent">This device has no Bluetooth.</string>
+    <string name="bt_system">system bluetooth settings</string>
+
+    <!-- 0.5.0: stored only, attachments, speech prepared, recordings in the album -->
+    <string name="send_shots_to_bot">send shots to the bot</string>
+    <string name="step_stored_only">kept on the mac</string>
+    <string name="status_kept">Kept, not sent. To show it to the bot, tap “+” in the chat.</string>
+    <string name="attach_glyph" translatable="false">＋</string>
+    <string name="attach_desc">attach photos or clips</string>
+    <string name="attach_title">attach photos or clips</string>
+    <string name="attach_confirm">attach %1$d</string>
+    <string name="attach_cancel" tools:ignore="ButtonCase">cancel</string>
+    <string name="attach_empty">no photos or clips on the r1 to attach</string>
+    <string name="attach_full">4 at most</string>
+    <string name="attach_remove">take this one out</string>
+    <string name="attach_send">send</string>
+    <string name="chat_waiting_upload">waiting for upload</string>
+    <string name="player_play">play</string>
+    <string name="player_pause">pause</string>
+    <string name="player_speed">speed %1$s</string>
+    <string name="player_progress">position: %1$s</string>
+    <string name="player_busy">recording or talking: not playing now</string>
+    <string name="recording_open">recording %1$s, tap to open the player</string>
+    <string name="transcript_working">the mac is still transcribing</string>
+    <string name="transcript_none">no transcript</string>
+    <string name="transcript_offline">connect to the mac to see the transcript</string>
+
+    <!-- 0.5.1: system screenshots in the album -->
+    <string name="item_screenshot">screenshot</string>
+    <string name="setup_screenshots">screenshots in the album (optional)</string>
+
+    <!-- 0.5.1: the volume row in settings (spoken replies, the player and clips: the music stream) -->
+    <string name="volume_row">volume</string>
+    <string name="volume_out_speaker">built-in speaker</string>
+    <string name="volume_out_external">headphones or speaker</string>
+
+    <!-- 0.5.1: "send" in the album viewer (Tailscale's share screen, else the system chooser) -->
+    <string name="album_send">send</string>
+    <string name="share_title">send to</string>
+    <string name="share_clip_uncropped">Clips are sent uncropped.</string>
+    <string name="share_failed">Cannot send: the file is no longer on the R1, or cannot be read.</string>
+    <string name="share_no_app">No app can receive it.</string>
+</resources>

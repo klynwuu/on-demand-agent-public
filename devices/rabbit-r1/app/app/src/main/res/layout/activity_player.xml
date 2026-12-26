@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A recording from the album (spec 0.5.0 sections 4 and 4.1): back, when it was made and delete
+     on top; the small black screen with the time, the volume and the progress bar; play, speed and
+     volume keys; under them the transcript, one sentence per row, filling the rest of the page. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <LinearLayout
+        style="@style/Header"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/header">
+
+        <TextView
+            android:id="@+id/backBtn"
+            style="@style/BackLink"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent" />
+
+        <TextView
+            android:id="@+id/title"
+            style="@style/Text.Title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:gravity="center"
+            android:maxLines="1" />
+
+        <TextView
+            android:id="@+id/deleteBtn"
+            style="@style/Text"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:clickable="true"
+            android:focusable="false"
+            android:gravity="center"
+            android:minWidth="@dimen/touch"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
+            android:soundEffectsEnabled="false"
+            android:text="@string/album_delete"
+            android:textSize="13sp" />
+    </LinearLayout>
+
+    <View style="@style/Hairline" />
+
+    <LinearLayout
+        style="@style/Display"
+        android:layout_width="match_parent"
+        android:layout_height="58dp"
+        android:layout_marginStart="@dimen/edge"
+        android:layout_marginTop="@dimen/gap"
+        android:layout_marginEnd="@dimen/edge"
+        android:orientation="vertical"
+        android:paddingTop="7dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="20dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="10dp"
+            android:paddingEnd="2dp">
+
+            <TextView
+                android:id="@+id/times"
+                style="@style/Digits"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textSize="15sp" />
+
+            <dev.r1reborn.agent0.ui.VolumeBar
+                android:id="@+id/volumeBar"
+                android:layout_width="78dp"
+                android:layout_height="match_parent" />
+        </LinearLayout>
+
+        <dev.r1reborn.agent0.ui.TapeBar
+            android:id="@+id/tapeBar"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:layout_marginStart="2dp"
+            android:layout_marginEnd="2dp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/edge"
+        android:paddingTop="@dimen/gap"
+        android:paddingEnd="@dimen/edge">
+
+        <dev.r1reborn.agent0.ui.KeyButton
+            android:id="@+id/playBtn"
+            style="@style/Key.Accent"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/touch"
+            android:layout_weight="1"
+            android:maxLines="1"
+            android:text="@string/player_play" />
+
+        <dev.r1reborn.agent0.ui.KeyButton
+            android:id="@+id/speedBtn"
+            style="@style/Key"
+            android:layout_width="54dp"
+            android:layout_height="@dimen/touch"
+            android:layout_marginStart="@dimen/gap"
+            android:maxLines="1"
+            android:paddingStart="2dp"
+            android:paddingEnd="2dp" />
+
+        <dev.r1reborn.agent0.ui.KeyButton
+            android:id="@+id/volDown"
+            style="@style/Key"
+            android:layout_width="@dimen/touch"
+            android:layout_height="@dimen/touch"
+            android:layout_marginStart="@dimen/gap"
+            android:contentDescription="@string/volume_down"
+            android:paddingStart="0dp"
+            android:paddingEnd="0dp"
+            android:text="@string/minus"
+            android:textSize="18sp" />
+
+        <dev.r1reborn.agent0.ui.KeyButton
+            android:id="@+id/volUp"
+            style="@style/Key"
+            android:layout_width="@dimen/touch"
+            android:layout_height="@dimen/touch"
+            android:layout_marginStart="@dimen/gap"
+            android:contentDescription="@string/volume_up"
+            android:paddingStart="0dp"
+            android:paddingEnd="0dp"
+            android:text="@string/plus"
+            android:textSize="18sp" />
+    </LinearLayout>
+
+    <!-- 0.5.0 section 4.1: only when the Mac offers transcripts (features.transcript). -->
+    <FrameLayout
+        android:id="@+id/transcriptBox"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="@dimen/gap"
+        android:layout_weight="1"
+        android:visibility="gone">
+
+        <View
+            style="@style/Hairline"
+            android:layout_gravity="top" />
+
+        <ListView
+            android:id="@+id/lines"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginTop="1dp"
+            android:divider="@null"
+            android:dividerHeight="0dp"
+            android:focusable="false"
+            android:listSelector="@android:color/transparent"
+            android:overScrollMode="never"
+            android:paddingBottom="@dimen/gap"
+            android:clipToPadding="false"
+            android:scrollbars="none"
+            android:soundEffectsEnabled="false" />
+
+        <TextView
+            android:id="@+id/note"
+            style="@style/Text.Row"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:padding="16dp"
+            android:textColor="@color/ink2"
+            android:visibility="gone" />
+    </FrameLayout>
+</LinearLayout>

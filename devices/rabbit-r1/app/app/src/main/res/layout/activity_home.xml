@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home (mockup "home"): small black screen, record dial, album and settings, three keys. Sizes
+     are the mockup's px / 2. The window paints the background; nothing here paints it again. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:paddingStart="@dimen/edge"
+    android:paddingTop="@dimen/edge"
+    android:paddingEnd="@dimen/edge">
+
+    <LinearLayout
+        style="@style/Display"
+        android:layout_width="match_parent"
+        android:layout_height="73dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp">
+
+        <TextView
+            android:id="@+id/clock"
+            style="@style/Digits"
+            android:layout_width="134dp"
+            android:layout_height="wrap_content"
+            android:paddingTop="5dp"
+            android:textSize="44sp" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="end"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <dev.r1reborn.agent0.ui.Lamp
+                    android:id="@+id/netLamp"
+                    android:layout_width="6dp"
+                    android:layout_height="6dp"
+                    android:layout_marginEnd="5dp" />
+
+                <TextView
+                    android:id="@+id/netState"
+                    style="@style/Text.OnDisplay"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="end"
+                    android:maxLines="2" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/botLine"
+                style="@style/Text.OnDisplay.Dim"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:ellipsize="end"
+                android:maxLines="1" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- 145 dp (the mockup's 138 + 7) so the album and settings keys both fit at 44 dp; the gaps
+         above and below are the 6 dp gap instead of 9 dp, so the screen still ends 6.5 dp early. -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="145dp"
+        android:layout_marginTop="@dimen/gap"
+        android:orientation="horizontal">
+
+        <dev.r1reborn.agent0.ui.Dial
+            android:id="@+id/recordDial"
+            android:layout_width="138dp"
+            android:layout_height="138dp"
+            android:layout_gravity="center_vertical"
+            android:clickable="true"
+            android:contentDescription="@string/home_record_desc"
+            android:focusable="false"
+            android:soundEffectsEnabled="false" />
+
+        <!-- match_parent after a fixed child takes the rest of the row (no nested weights). -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginStart="10dp"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <!-- Shrinks to fit a long word ("recording"); 21 sp is Text.Big. -->
+                <TextView
+                    android:id="@+id/recordTitle"
+                    style="@style/Text.Big"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="3dp"
+                    android:layout_weight="1"
+                    android:autoSizeMaxTextSize="21sp"
+                    android:autoSizeMinTextSize="14sp"
+                    android:autoSizeStepGranularity="1sp"
+                    android:autoSizeTextType="uniform"
+                    android:maxLines="1"
+                    android:text="@string/home_record" />
+
+                <dev.r1reborn.agent0.ui.Lamp
+                    android:id="@+id/recordLamp"
+                    android:layout_width="@dimen/led"
+                    android:layout_height="@dimen/led" />
+            </LinearLayout>
+
+            <!-- Takes what the keys leave, so a long line can never push them off the row. -->
+            <TextView
+                android:id="@+id/recordSub"
+                style="@style/Text.Label"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="@string/home_record_sub" />
+
+            <dev.r1reborn.agent0.ui.KeyBox
+                android:id="@+id/albumKey"
+                style="@style/Key.Pill"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/touch"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    style="@style/Text"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:maxLines="1"
+                    android:text="@string/album"
+                    android:textSize="13sp" />
+
+                <dev.r1reborn.agent0.ui.Lamp
+                    android:id="@+id/albumLamp"
+                    android:layout_width="@dimen/led"
+                    android:layout_height="@dimen/led" />
+            </dev.r1reborn.agent0.ui.KeyBox>
+
+            <dev.r1reborn.agent0.ui.KeyBox
+                android:id="@+id/settingsKey"
+                style="@style/Key.Pill"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/touch"
+                android:layout_marginTop="@dimen/gap"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    style="@style/Text"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:maxLines="1"
+                    android:text="@string/settings"
+                    android:textSize="13sp" />
+
+                <dev.r1reborn.agent0.ui.Lamp
+                    android:id="@+id/settingsLamp"
+                    android:layout_width="@dimen/led"
+                    android:layout_height="@dimen/led" />
+            </dev.r1reborn.agent0.ui.KeyBox>
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="75.5dp"
+        android:layout_marginTop="@dimen/gap"
+        android:baselineAligned="false"
+        android:orientation="horizontal">
+
+        <include
+            android:id="@+id/photoKey"
+            layout="@layout/key_home"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1" />
+
+        <include
+            android:id="@+id/clipKey"
+            layout="@layout/key_home"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="@dimen/gap"
+            android:layout_weight="1" />
+
+        <include
+            android:id="@+id/chatKey"
+            layout="@layout/key_home"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="@dimen/gap"
+            android:layout_weight="1" />
+    </LinearLayout>
+</LinearLayout>
