@@ -69,9 +69,16 @@ SHA-256 pinned; about 14 MB, with x264, so GPL). The contract is [docs/protocol.
 
 ## 1. Start in mock mode
 
-Mock mode talks to no agent: what would go out is written to `data/mock-out/webhook/`, and a few seconds later
-a fake bot answers (through exactly the same code as `reply_to_r1`). In mock mode the only outbound connection is
-the local speech-to-text server. Get the device working end to end with it before you switch to live.
+Mock mode writes webhook payloads to `data/mock-out/webhook/`. A fake bot replies through the same code as
+`reply_to_r1`. MCP runs independently of webhook delivery: when enabled and reachable, a client with the MCP
+token and an event ID can still read that event's transcript and photos.
+
+For local-only use, keep `R1_MODE=mock` with an unsynced library. Leave `R1_MCP_TOKEN` empty to disable the MCP
+listener, or keep the Docker host port on loopback without a proxy or tunnel to run MCP tests locally.
+`--doctor` can warn about the empty MCP token in mock mode; this is expected when you disable MCP.
+If earlier mock events must stay private, create a fresh local directory and point `R1_STATE_DIR` at it before
+making MCP reachable by a remote agent. Reusing the same state directory keeps those events readable within
+the MCP history window.
 
 ```bash
 cd bridge
@@ -90,9 +97,9 @@ PY
 
 Then check the rest of `.env`:
 
-- `R1_DEVICE_TOKEN` and `R1_MCP_TOKEN`: two different random values, at least 32 characters (the snippet above
-  makes them). The device app needs the first; the agent's MCP connector the second. The bridge refuses to start
-  when they are the same, short, or still a placeholder.
+- `R1_DEVICE_TOKEN`: at least 32 random characters for the device app. If you enable MCP, use a separate
+  random `R1_MCP_TOKEN` of at least 32 characters. The snippet above generates both for local testing.
+  The bridge rejects placeholders, short tokens, and two identical tokens.
 - `ASR_URL`: your speech-to-text server (see "Speech-to-text" below).
 - `R1_TIMEZONE`, and the two folders `R1_STATE_DIR` / `R1_LIBRARY_DIR` (the defaults `./data` and `./library`
   are fine to start with; section 2).

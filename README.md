@@ -71,8 +71,16 @@ and which agent you have.
 
 ## What your agent receives
 
-In mock mode nothing leaves your computer except the audio sent to your own local
-speech-to-text server. In live mode, be clear about what goes where:
+Mock mode writes webhook payloads locally and simulates replies. MCP is a separate
+connection. If it is reachable, a client with the MCP token and an event ID can
+still read that event's transcript and photos.
+
+For local-only use, keep `R1_MODE=mock` and leave `R1_MCP_TOKEN` empty to disable
+MCP, or keep MCP on loopback without a proxy or tunnel for local testing. Use an
+unsynced library folder. Before publishing MCP, use a fresh `R1_STATE_DIR` if you
+want earlier mock events to stay private.
+
+In live mode, the agent can receive and keep the following:
 
 - **To the agent, by webhook:** the transcript of every recording and clip sent to
   a bot, every question you type or speak, and with each question your recent
@@ -86,9 +94,8 @@ speech-to-text server. In live mode, be clear about what goes where:
   them on.
 - **Stored only, never sent:** photos and clips taken from the device's home
   screen while "send to bot" is off, until you attach one to a question.
-  This switch does **not** cover recordings: in live mode every recording's
-  transcript goes to the agent. To keep recordings on your computer, stay in
-  mock mode.
+  In live mode, every recording's transcript goes to the agent. Use the
+  local-only setup above to keep recordings and transcripts on your computer.
 - **Screenshots:** once the device app has full "Photos and videos" access, it
   copies every new system screenshot into its album and uploads it to your
   computer as a stored-only photo. They reach your library folder, not the agent.
@@ -117,3 +124,5 @@ prebuilt module made from it, which are GPL-2.0-only. Third-party credits are in
 ---
 
 *on Demand Agent "her" — built by Hong Wu*
+
+Discuss the project on [X (@hongwuxyz)](https://x.com/hongwuxyz).

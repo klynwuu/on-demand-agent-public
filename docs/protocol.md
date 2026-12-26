@@ -336,8 +336,9 @@ see 6.3); any other path gets 404, and `4310` has no `/mcp`. `POST /mcp`, Stream
 | `get_r1_photo` | `event_id` (or its first 8 or more characters), `n` | One picture (MCP image content, JPEG, long edge at most 1600 px, no EXIF). For a `message` with attachments: the attached photo or clip frame; one cropped on the device is cut to its current crop box first. With photo links on, the result's text also has a `download:` line (6.3) |
 | `reply_to_r1` | `event_id`, `text`, optional `speech`, `style` | Shows the reply on the device; it becomes a `role:"bot"` event of section 5, with `reply_to` set to that `event_id` |
 
-- Only an `event_id` that was delivered to a bot at most `R1_HISTORY_DAYS` (default 30) days ago is known; anything
-  else is "not found". `get_r1_event` and `get_r1_photo` also take the first 8 or more characters of an `event_id`
+- Only an `event_id` marked delivered at most `R1_HISTORY_DAYS` (default 30) days ago is known; anything else is
+  "not found". Events marked delivered in mock mode count, including after a switch to live with the same state
+  directory. `get_r1_event` and `get_r1_photo` also take the first 8 or more characters of an `event_id`
   (shaped like the start of a UUID); it counts as found only when exactly one of those events starts with it, and is
   otherwise "not found" too. `reply_to_r1` needs the full `event_id`. The two read tools read the working copies on
   the bridge computer; the owner's library ([storage.md](storage.md)) is never served to the agent.

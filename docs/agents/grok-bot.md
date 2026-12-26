@@ -27,8 +27,10 @@ does not need it.
 
 1. Run the bridge in mock mode first ([bridge/README.md](../../bridge/README.md), sections 1 and 2) and check it with
    `python3 tools/fake_r1.py --env-file .env`.
-2. Set `R1_MCP_TOKEN` in `bridge/.env`, restart, and publish only `/mcp` with Tailscale Funnel (bridge README,
-   section 4). This opens one path of your computer to the internet: do it yourself, knowingly.
+2. If earlier mock events must stay private, create a fresh local `R1_STATE_DIR` and point `bridge/.env` at it
+   before giving Grok access. MCP can serve mock events from the current state directory even in mock mode.
+   Set `R1_MCP_TOKEN`, restart, and publish only `/mcp` with Tailscale Funnel (bridge README, section 4).
+   This opens one path of your computer to the internet: do it yourself, knowingly.
 3. Optional, and only if you accept what each one does (table above): `R1_MCP_PUBLIC_URL=https://<your-mac>.<your-tailnet>.ts.net:10000/mcp`
    (photo links) and `R1_MCP_IP_CHECK=on` (allowlist), then run `docker compose up -d` from `bridge/`.
 4. Print the brief, with your real address and the routine prompt filled in, and paste it into a chat with

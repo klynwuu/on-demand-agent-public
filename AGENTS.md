@@ -52,7 +52,7 @@ Ask these, one short message, before touching anything:
 | Agent | Which agent (Grok Bot, or another)? Can it receive a webhook? Can it call remote MCP tools? Does it support scheduled or triggered routines? Can it see images in tool results? |
 | Speech | Local speech-to-text available (any OpenAI-style `/v1/audio/transcriptions` server)? Spoken replies wanted (local TTS with `/v1/audio/speech`)? |
 | Language | Which language for prompts, daily records and UI? |
-| Privacy | What may go to the agent: transcripts only, or transcripts plus photos? (Nothing at all means mock mode: in live mode every recording's transcript is sent; "store only" covers photos and clips only.) May the agent keep summaries in its chat, or write long-term memory? Where should the library live (a synced folder gives the provider a copy)? |
+| Privacy | What may go to the agent: transcripts only, or transcripts plus photos? For local-only use, keep the bridge in mock mode and keep MCP disabled or reachable only from the computer. May the agent keep summaries in its chat or write long-term memory? Where should the library live (a synced folder gives the provider a copy)? |
 
 And these, which go straight into configuration:
 
@@ -123,8 +123,10 @@ docker compose exec r1-bridge python bridge.py --doctor
 docker compose exec r1-bridge python bridge.py --selftest
 ```
 
-Mock mode writes would-be webhooks to `DATA_DIR/mock-out/` and fakes replies. **Check:** the doctor shows no
-failure and the self-test passes.
+Mock mode writes webhook payloads to `DATA_DIR/mock-out/` and simulates replies. When MCP is enabled, a client
+with the MCP token and an event ID can still read the event's transcript and photos. For local-only use, leave
+`R1_MCP_TOKEN` empty or keep MCP on loopback without a proxy or tunnel. **Check:** the doctor shows no failure
+and the self-test passes. An empty MCP token is expected when you choose to disable MCP in mock mode.
 
 ### 3.2 Fake device
 
@@ -132,13 +134,14 @@ failure and the self-test passes.
 python3 tools/fake_r1.py --env-file .env      # from bridge/; needs ffmpeg, and macOS `say` or --audio
 ```
 
-It records, uploads, asks, and waits for a reply. **Check:** every line `PASS`, and the daily Markdown appears in
-the library folder. Its test items stay in the database and the library; for a clean start, stop the bridge before
-going live and empty both folders, with the person's yes.
+It records, uploads, asks, and waits for a reply. **Check:** the device checks pass and the daily Markdown appears
+in the library folder. With MCP disabled, the fake device skips its MCP checks. Test items stay in the database and
+the library. If mock events must stay private, create and configure a fresh local `R1_STATE_DIR` before making MCP
+reachable by a remote agent.
 
 ### 3.3 Real agent
 
-Switch to `R1_MODE=live`, add the agent to `bots.json`, expose MCP (`bridge/README.md` section 4,
+For a live agent, switch to `R1_MODE=live`, add the agent to `bots.json`, expose MCP (`bridge/README.md` section 4,
 `docs/agents/any-agent.md`), send a `bridge_test` event with `--selftest`, and confirm the agent answers through
 `reply_to_r1`. For a Grok bot, follow `docs/agents/grok-bot.md`.
 
@@ -230,14 +233,15 @@ person has checked that their agent calls from those ranges.
 
 ## 6. Privacy checklist before you call it done
 
-- [ ] Only the MCP path is reachable from the internet; the device API is not.
-- [ ] Device token and MCP token are different, long, random, and not in git.
+- [ ] The device API stays private. For local-only use, MCP is disabled or stays on loopback without a proxy or tunnel.
+      For a remote agent, only the MCP path is reachable from the internet.
+- [ ] The device token is long, random, and outside git. If MCP is enabled, its token is separate and equally protected.
 - [ ] The person knows exactly what reaches the agent (README, "What your agent receives"): transcripts, questions
       with the recent conversation, and the photos the agent fetches.
 - [ ] They know that "store only" (`to_bot: false`, protocol 3.1) covers **photos and clips only**. In live mode
-      every recording's transcript goes to the agent. If recordings must stay on the computer, keep the bridge in
-      mock mode; a per-recording switch for live mode does not exist yet (adding one means changing
-      `bridge/r1bridge/api.py`, `attach.py` and the pipeline, with tests).
+      every recording's transcript goes to the agent. For local-only recordings, combine mock mode with the MCP
+      settings above and an unsynced library. If earlier mock events must stay private, use a fresh state directory
+      before making MCP reachable by a remote agent.
 - [ ] The routine's "Chat summary" and "Long-term memory" are off, unless the person switched them on knowingly.
 - [ ] The agent uses only the three R1 tools by default; other write actions go through its platform's approval.
 - [ ] Photo links (`R1_MCP_PUBLIC_URL`) are off, or the person accepted that anyone holding a link can download that

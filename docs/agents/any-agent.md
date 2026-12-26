@@ -29,7 +29,8 @@ A worked example for one platform is [grok-bot.md](grok-bot.md). The full contra
       `Authorization: Bearer <R1_MCP_TOKEN>`. No OAuth.
 - [ ] It can reach a public HTTPS address. The bridge's MCP port is published alone with Tailscale Funnel
       (`https://<your-mac>.<your-tailnet>.ts.net:10000/mcp`; [bridge/README.md](../../bridge/README.md), section 4).
-      A local agent on the same computer can use `http://127.0.0.1:4311/mcp` instead, and nothing needs to be public.
+      A local agent on the same computer can use `http://127.0.0.1:4311/mcp` without a public route. If earlier mock
+      events must stay private, use a fresh `R1_STATE_DIR` before allowing remote access.
 - [ ] After connecting it lists exactly three tools: `get_r1_event`, `get_r1_photo`, `reply_to_r1`.
 - [ ] `get_r1_event` with `event_id` `00000000-0000-4000-8000-000000000000` answers "event not found". That means the
       address and the token are right.
